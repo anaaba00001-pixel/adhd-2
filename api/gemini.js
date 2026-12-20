@@ -6,6 +6,14 @@ export default async function handler(req, res) {
     if (!apiKey) {
         return res.status(500).json({ error: 'GEMINI_API_KEY is not configured on the server.' });
     }
+    const now = Date.now();
+    globalThis.__rafiqRate = globalThis.__rafiqRate || new Map();
+    const identity = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || 'anonymous';
+    const entry = globalThis.__rafiqRate.get(identity) || { started: now, count: 0 };
+    if (now - entry.started > 60000) { entry.started = now; entry.count = 0; }
+    entry.count += 1;
+    globalThis.__rafiqRate.set(identity, entry);
+    if (entry.count > 20) return res.status(429).json({ error: 'Too many requests. Try again shortly.' });
     try {
         const { contents, systemInstruction, generationConfig } = req.body || {};
         if (!Array.isArray(contents) || contents.length === 0) {

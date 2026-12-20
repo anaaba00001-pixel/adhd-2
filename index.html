@@ -51,8 +51,17 @@
             background-color: #0F172A;
             color: #F1F5F9;
         }
+        body.low-power .ai-orb-ring-1, body.low-power .ai-orb-ring-2 { display:none; }
+        body.low-power .ai-orb-core { animation:none; box-shadow:0 5px 12px rgba(15,118,110,.18); }
+        body.bg-sky { background:linear-gradient(145deg,#f0fdfa 0%,#dbeafe 55%,#e0e7ff 100%); }
+        body.bg-nightscape { background:linear-gradient(145deg,#0f172a 0%,#172554 55%,#312e81 100%); }
+        body.bg-sunrise { background:linear-gradient(145deg,#fff7ed 0%,#fef3c7 48%,#fce7f3 100%); }
+        body.bg-desk { background:linear-gradient(145deg,#faf9f6 0%,#ecfdf5 50%,#f1f5f9 100%); }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
 
-        /* Serene AI Presence Orb Animation */
+        /* Soft 3D cloud companion */
         .ai-orb-container {
             position: relative;
             width: 84px;
@@ -63,15 +72,34 @@
         }
 
         .ai-orb-core {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #5EEAD4, #0F766E 70%, #115E59);
-            box-shadow: 0 0 24px rgba(15, 118, 110, 0.35);
-            animation: orbBreathe 4.5s ease-in-out infinite;
+            width: 68px; height: 44px; border-radius: 48% 52% 45% 46%;
+            background: var(--cloud-color, #bff7ed);
+            box-shadow: inset 12px 10px 18px rgba(255,255,255,.8), inset -10px -10px 18px rgba(15,118,110,.18), 0 12px 28px rgba(15,118,110,.24);
+            animation: cloudBreathe 4.5s ease-in-out infinite;
             z-index: 2;
             transition: background 0.5s ease, box-shadow 0.5s ease;
+            position: relative; cursor: pointer;
         }
+        .ai-orb-core::before,.ai-orb-core::after { content:''; position:absolute; background:inherit; border-radius:50%; box-shadow:inherit; }
+        .ai-orb-core::before { width:38px;height:38px;left:6px;top:-17px; }
+        .ai-orb-core::after { width:45px;height:45px;right:5px;top:-22px; }
+        .cloud-face { position:absolute; inset:0; z-index:3; pointer-events:none; }
+        .cloud-eye { position:absolute; width:7px;height:10px; border-radius:50%; background:#164e63; top:18px; transform:translateX(var(--eye-x,0px)); transition:transform .15s ease; }
+        .cloud-eye.left { left:23px; } .cloud-eye.right { right:23px; }
+        .cloud-mouth { position:absolute; width:14px;height:7px; border-bottom:3px solid #164e63; border-radius:0 0 14px 14px; left:27px; top:29px; transition:all .25s ease; }
+        .cloud-talking .cloud-mouth { height:11px; border:2px solid #164e63; background:#fda4af; border-radius:50%; animation:talk .25s infinite alternate; }
+        .cloud-listening .ai-orb-core { filter:brightness(1.12); box-shadow:0 0 0 8px rgba(45,212,191,.18), 0 12px 30px rgba(15,118,110,.3); }
+        .cloud-thinking .ai-orb-core { animation:cloudThink 1.1s ease-in-out infinite; }
+        .cloud-sleeping .cloud-eye { height:2px; top:22px; border-radius:0; }
+        .cloud-name-tag { position:absolute; top:76px; white-space:nowrap; font-size:11px; font-weight:800; color:#0f766e; opacity:.8; }
+        .cloud-sparkles { position:absolute; inset:-28px; pointer-events:none; opacity:0; }
+        .cloud-sparkles::before { content:'✦  ·  ✧'; color:#f59e0b; font-size:20px; animation:sparkleFloat 1.2s ease-out; }
+        .cloud-celebrate .cloud-sparkles { opacity:1; }
+        .cloud-rain::after { content:'⋮  ⋮  ⋮'; position:absolute; top:70px; left:20px; color:#60a5fa; letter-spacing:8px; animation:rainDrop 1s infinite; }
+        .cloud-wave::after { content:'◌ )))'; position:absolute; top:4px; right:-34px; color:#14b8a6; font-size:13px; animation:wavePulse 1s infinite; }
+        @keyframes sparkleFloat { from{transform:scale(.4) translateY(12px);opacity:0} 50%{opacity:1} to{transform:scale(1.2) translateY(-10px);opacity:0} }
+        @keyframes rainDrop { from{transform:translateY(-4px);opacity:0} 50%{opacity:1} to{transform:translateY(8px);opacity:0} }
+        @keyframes wavePulse { 50%{transform:scale(1.25);opacity:.45} }
 
         .orb-energetic .ai-orb-core {
             background: radial-gradient(circle at 35% 35%, #FDE68A, #D97706 70%, #B45309);
@@ -114,6 +142,9 @@
             0%, 100% { transform: scale(0.93); opacity: 0.92; }
             50% { transform: scale(1.09); opacity: 1; }
         }
+        @keyframes cloudBreathe { 0%,100%{transform:translateY(0) scale(.96)} 50%{transform:translateY(-5px) scale(1.04)} }
+        @keyframes cloudThink { 0%,100%{transform:rotate(-3deg) scale(.96)} 50%{transform:rotate(3deg) scale(1.06)} }
+        @keyframes talk { to { transform:scale(.7,1.2); } }
 
         @keyframes orbThink {
             0%, 100% { transform: scale(0.88); filter: brightness(1); }
@@ -243,6 +274,35 @@
                 </div>
             </div>
 
+            <div class="grid grid-cols-[1fr_auto] gap-3 items-end">
+                <div class="space-y-1.5">
+                    <label for="cloudNameInput" class="block text-sm font-bold text-slate-600 dark:text-slate-300">اسم الغيمة:</label>
+                    <input id="cloudNameInput" type="text" maxlength="24" placeholder="سحاب" class="w-full bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-sm text-slateDeep dark:text-white outline-none focus:border-sage" />
+                </div>
+                <div class="space-y-1.5">
+                    <label for="cloudColorInput" class="block text-sm font-bold text-slate-600 dark:text-slate-300">لونها:</label>
+                    <input id="cloudColorInput" type="color" value="#bff7ed" class="h-10 w-14 rounded-xl cursor-pointer bg-transparent" />
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <label class="text-xs font-bold text-slate-600 dark:text-slate-300">سرعة الصوت
+                    <input id="voiceRateInput" type="range" min="0.7" max="1.3" step="0.05" value="0.96" class="w-full mt-2" />
+                </label>
+                <label class="text-xs font-bold text-slate-600 dark:text-slate-300">مستوى الصوت
+                    <input id="voiceVolumeInput" type="range" min="0" max="1" step="0.05" value="1" class="w-full mt-2" />
+                </label>
+            </div>
+
+            <label class="flex items-center justify-between gap-3 rounded-xl bg-ivory dark:bg-slate-800 px-3 py-2 text-sm font-bold text-slate-600 dark:text-slate-300">
+                وضع الأداء الخفيف (ثنائي الأبعاد)
+                <input id="lowPowerInput" type="checkbox" class="h-5 w-5 accent-sage" />
+            </label>
+            <label class="block text-sm font-bold text-slate-600 dark:text-slate-300">الخلفية الهادئة
+                <select id="backgroundInput" class="mt-2 w-full bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 outline-none">
+                    <option value="desk">مكتب هادئ</option><option value="sky">سماء صافية</option><option value="sunrise">شروق دافئ</option><option value="nightscape">سماء ليلية</option>
+                </select>
+            </label>
+
             <!-- Daily Goal -->
             <div class="space-y-2">
                 <div class="flex items-center justify-between">
@@ -314,6 +374,7 @@
                 class="w-9 h-9 rounded-full bg-white dark:bg-nightCard border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-sm hover:border-sage transition cursor-pointer">
                 ⚙️
             </button>
+            <button id="installAppBtn" type="button" title="تثبيت رفيق التركيز" class="hidden w-9 h-9 rounded-full bg-sage text-white border border-sage flex items-center justify-center text-sm hover:bg-sage-dark transition cursor-pointer">＋</button>
         </div>
     </header>
 
@@ -444,7 +505,11 @@
                     <div id="aiOrbWrapper" class="ai-orb-container shrink-0">
                         <div class="ai-orb-ring-2"></div>
                         <div class="ai-orb-ring-1"></div>
-                        <div class="ai-orb-core"></div>
+                        <div class="ai-orb-core" id="cloudCompanion" role="button" tabindex="0" aria-label="رفيق التركيز">
+                            <span class="cloud-face"><i class="cloud-eye left"></i><i class="cloud-eye right"></i><i class="cloud-mouth"></i></span>
+                            <span class="cloud-sparkles"></span>
+                        </div>
+                        <span id="cloudNameTag" class="cloud-name-tag">سحاب</span>
                     </div>
                     <div class="text-center sm:text-right flex-1 space-y-1.5 pl-0 sm:pl-20">
                         <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
@@ -829,6 +894,12 @@
             voiceEnabled: true,
             darkMode: false,
             persona: 'calm',
+            cloudName: 'سحاب',
+            cloudColor: '#bff7ed',
+            voiceRate: 0.96,
+            voiceVolume: 1,
+            lowPower: false,
+            background: 'desk',
             energy: 'medium',
             dailyGoal: 3,
             apiKey: '',
@@ -876,9 +947,20 @@
             if (typeof prefs.voiceEnabled === 'boolean') state.voiceEnabled = prefs.voiceEnabled;
             if (typeof prefs.darkMode === 'boolean') state.darkMode = prefs.darkMode;
             if (prefs.persona && PERSONAS[prefs.persona]) state.persona = prefs.persona;
+            if (typeof prefs.cloudName === 'string' && prefs.cloudName.trim()) state.cloudName = prefs.cloudName;
+            if (typeof prefs.cloudColor === 'string') state.cloudColor = prefs.cloudColor;
+            if (typeof prefs.voiceRate === 'number') state.voiceRate = prefs.voiceRate;
+            if (typeof prefs.voiceVolume === 'number') state.voiceVolume = prefs.voiceVolume;
+            if (typeof prefs.lowPower === 'boolean') state.lowPower = prefs.lowPower;
+            if (typeof prefs.background === 'string') state.background = prefs.background;
             if (prefs.dailyGoal >= 1 && prefs.dailyGoal <= 8) state.dailyGoal = prefs.dailyGoal;
             if (typeof prefs.apiKey === 'string') state.apiKey = prefs.apiKey;
             if (typeof prefs.proxyUrl === 'string') state.proxyUrl = prefs.proxyUrl;
+        }
+
+        function applyBackground() {
+            document.body.classList.remove('bg-desk','bg-sky','bg-sunrise','bg-nightscape');
+            document.body.classList.add(`bg-${state.background || 'desk'}`);
         }
 
         function savePrefs() {
@@ -886,6 +968,12 @@
                 voiceEnabled: state.voiceEnabled,
                 darkMode: state.darkMode,
                 persona: state.persona,
+                cloudName: state.cloudName,
+                cloudColor: state.cloudColor,
+                voiceRate: state.voiceRate,
+                voiceVolume: state.voiceVolume,
+                lowPower: state.lowPower,
+                background: state.background,
                 dailyGoal: state.dailyGoal,
                 apiKey: state.apiKey,
                 proxyUrl: state.proxyUrl
@@ -926,6 +1014,7 @@
             const orb = document.getElementById('aiOrbWrapper');
             if (!orb) return;
             orb.classList.toggle('orb-thinking', thinking);
+            if (window.setCloudMood) window.setCloudMood(thinking ? 'thinking' : '');
         }
 
         async function callLiveGemini({ prompt, history = null, systemInstruction, isJson = false }) {
@@ -942,6 +1031,19 @@
                 systemInstruction: { parts: [{ text: systemInstruction }] }
             };
 
+            const fetchWithRetry = async (url, options, attempts = 2) => {
+                for (let attempt = 0; attempt < attempts; attempt++) {
+                    try {
+                        const controller = new AbortController();
+                        const timeout = setTimeout(() => controller.abort(), 18000);
+                        const response = await fetch(url, { ...options, signal: controller.signal });
+                        clearTimeout(timeout);
+                        if (response.ok || attempt === attempts - 1) return response;
+                    } catch (error) { if (attempt === attempts - 1) throw error; }
+                    await new Promise(resolve => setTimeout(resolve, 350 * (attempt + 1)));
+                }
+            };
+
             if (isJson) {
                 payload.generationConfig = {
                     responseMimeType: 'application/json',
@@ -956,7 +1058,7 @@
             // Try proxy first if configured
             if (useProxy) {
                 try {
-                    const res = await fetch(state.proxyUrl.trim(), {
+                    const res = await fetchWithRetry(state.proxyUrl.trim(), {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
@@ -977,7 +1079,7 @@
                 for (const model of models) {
                     try {
                         const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.apiKey.trim())}`;
-                        const res = await fetch(url, {
+                        const res = await fetchWithRetry(url, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify(payload)
@@ -1084,11 +1186,14 @@
         function speakArabic(text) {
             if (!state.voiceEnabled || !('speechSynthesis' in window) || !text) return;
             try {
+                if (window.setCloudMood) window.setCloudMood('talking');
                 window.speechSynthesis.cancel();
                 const utterance = new SpeechSynthesisUtterance(text);
                 utterance.lang = 'ar-SA';
                 if (arabicVoice) utterance.voice = arabicVoice;
-                utterance.rate = state.persona === 'energetic' ? 1.03 : 0.96;
+                utterance.rate = state.voiceRate || (state.persona === 'energetic' ? 1.03 : 0.96);
+                utterance.volume = state.voiceVolume ?? 1;
+                utterance.onend = () => window.setCloudMood && window.setCloudMood('');
                 window.speechSynthesis.speak(utterance);
             } catch (e) {}
         }
@@ -1108,21 +1213,29 @@
             }
         }
 
-        function startSpeechRecognition(onResultCallback, iconEl) {
+        async function startSpeechRecognition(onResultCallback, iconEl) {
             const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SpeechRec) {
                 showToast('المتصفح لا يدعم الإدخال الصوتي، يمكنك الكتابة مباشرة.');
                 return;
             }
+            if (navigator.mediaDevices?.getUserMedia) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    stream.getTracks().forEach(track => track.stop());
+                } catch (e) { showToast('نحتاج إذن الميكروفون أولاً لاستخدام الصوت.'); return; }
+            }
             const recognition = new SpeechRec();
             recognition.lang = 'ar-SA';
             recognition.interimResults = false;
+            if (window.setCloudMood) window.setCloudMood('listening');
             iconEl.textContent = '🔴';
             showToast('تحدث الآن، أنا أستمع لك...');
 
             recognition.onresult = (event) => {
                 const transcript = event.results[0][0].transcript;
                 iconEl.textContent = '🎙️';
+                if (window.setCloudMood) window.setCloudMood('');
                 onResultCallback(transcript);
             };
             recognition.onerror = () => {
@@ -1601,10 +1714,12 @@ ${personaObj.stylePrompt}
             if (state.isPaused) {
                 btn.textContent = 'استئناف';
                 status.textContent = 'الجلسة متوقفة مؤقتاً — خذ راحتك';
+                if (window.setCloudMood) window.setCloudMood('sleeping');
             } else {
                 state.timerEndTimestamp = Date.now() + state.timerSecondsRemaining * 1000;
                 btn.textContent = 'إيقاف مؤقت';
                 status.textContent = 'رفيقك يعمل بجانبك بهدوء...';
+                if (window.setCloudMood) window.setCloudMood('');
             }
         }
 
@@ -1815,6 +1930,7 @@ ${personaObj.stylePrompt}
         // 9. STAGE 3: DOPAMINE WRAP-UP & BREAK
         // ==========================================
         function finishSession() {
+            if (window.setCloudMood) { window.setCloudMood('celebrate'); setTimeout(() => window.setCloudMood && window.setCloudMood(''), 2400); }
             clearInterval(state.timerInterval);
             clearInterval(state.activityInterval);
             clearInterval(state.breathInterval);
@@ -1994,6 +2110,12 @@ ${personaObj.stylePrompt}
             document.getElementById('stage1PersonaLabel').textContent = p.label;
             const orb = document.getElementById('aiOrbWrapper');
             orb.className = `ai-orb-container shrink-0 ${p.orbClass}`;
+            const cloud = document.getElementById('cloudCompanion');
+            if (cloud) cloud.style.setProperty('--cloud-color', state.cloudColor || (state.persona === 'energetic' ? '#fde68a' : state.persona === 'direct' ? '#bfdbfe' : '#bff7ed'));
+            const nameTag = document.getElementById('cloudNameTag');
+            if (nameTag) nameTag.textContent = state.cloudName || 'سحاب';
+            const personaLabel = document.getElementById('stage1PersonaLabel');
+            if (personaLabel) personaLabel.textContent = `${state.cloudName || 'سحاب'} — ${p.label}`;
 
             document.querySelectorAll('.persona-btn').forEach(btn => {
                 const active = btn.dataset.persona === state.persona;
@@ -2002,6 +2124,34 @@ ${personaObj.stylePrompt}
                     : 'persona-btn p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold transition cursor-pointer';
             });
         }
+
+        // Cloud companion: eyes follow the pointer and touch/click cycles a gentle mood.
+        (() => {
+            const cloud = document.getElementById('cloudCompanion');
+            if (!cloud) return;
+            const setMood = (mood) => {
+                cloud.classList.remove('cloud-listening','cloud-thinking','cloud-talking','cloud-sleeping','cloud-celebrate','cloud-rain','cloud-wave');
+                if (mood) cloud.classList.add(`cloud-${mood}`);
+            };
+            const track = (event) => {
+                const rect = cloud.getBoundingClientRect();
+                const x = Math.max(-3, Math.min(3, ((event.clientX - (rect.left + rect.width / 2)) / rect.width) * 8));
+                cloud.style.setProperty('--eye-x', `${x}px`);
+            };
+            window.addEventListener('pointermove', track, { passive: true });
+            cloud.addEventListener('click', () => {
+                if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+                    window.speechSynthesis.cancel();
+                    setMood('');
+                    showToast('توقّف صوت الغيمة — أنا أسمعك الآن.');
+                    return;
+                }
+                setMood('listening');
+                setTimeout(() => setMood(''), 1600);
+            });
+            cloud.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') cloud.click(); });
+            window.setCloudMood = setMood;
+        })();
 
         function launchConfetti() {
             const canvas = document.getElementById('confettiCanvas');
@@ -2087,6 +2237,12 @@ ${personaObj.stylePrompt}
             const modal = document.getElementById('settingsModal');
             document.getElementById('apiKeyInput').value = state.apiKey;
             document.getElementById('proxyUrlInput').value = state.proxyUrl;
+            document.getElementById('cloudNameInput').value = state.cloudName;
+            document.getElementById('cloudColorInput').value = state.cloudColor;
+            document.getElementById('voiceRateInput').value = state.voiceRate;
+            document.getElementById('voiceVolumeInput').value = state.voiceVolume;
+            document.getElementById('lowPowerInput').checked = state.lowPower;
+            document.getElementById('backgroundInput').value = state.background;
             document.getElementById('dailyGoalRange').value = String(state.dailyGoal);
             document.getElementById('dailyGoalValue').textContent = `${state.dailyGoal} جلسات`;
             document.getElementById('clearConfirmBox').classList.add('hidden');
@@ -2165,12 +2321,28 @@ ${personaObj.stylePrompt}
                 state.apiKey = document.getElementById('apiKeyInput').value.trim();
                 state.proxyUrl = document.getElementById('proxyUrlInput').value.trim();
                 state.dailyGoal = Number(document.getElementById('dailyGoalRange').value) || 3;
+                state.cloudName = document.getElementById('cloudNameInput').value.trim() || 'سحاب';
+                state.cloudColor = document.getElementById('cloudColorInput').value || '#bff7ed';
+                state.voiceRate = Number(document.getElementById('voiceRateInput').value) || 0.96;
+                state.voiceVolume = Number(document.getElementById('voiceVolumeInput').value);
+                state.lowPower = document.getElementById('lowPowerInput').checked;
+                document.body.classList.toggle('low-power', state.lowPower);
+                applyBackground();
                 savePrefs();
                 renderSessionsLog();
                 applyPersonaVisuals();
                 updateLiveAiStatusUI();
                 modal.classList.add('hidden');
                 showToast('تم حفظ الإعدادات بنجاح ✨');
+            });
+
+            document.getElementById('cloudColorInput').addEventListener('input', (e) => {
+                const cloud = document.getElementById('cloudCompanion');
+                if (cloud) cloud.style.setProperty('--cloud-color', e.target.value);
+            });
+            document.getElementById('backgroundInput').addEventListener('change', (e) => {
+                state.background = e.target.value;
+                applyBackground();
             });
 
             document.getElementById('clearHistoryAskBtn').addEventListener('click', () => {
@@ -2241,6 +2413,7 @@ ${personaObj.stylePrompt}
                 }
             });
             document.getElementById('liveChatMicBtn').addEventListener('click', () => {
+                if (window.setCloudMood) window.setCloudMood('wave');
                 startSpeechRecognition((transcript) => {
                     sendLiveChatMessage(transcript);
                 }, document.getElementById('liveChatMicIcon'));
@@ -2260,6 +2433,10 @@ ${personaObj.stylePrompt}
 
             document.getElementById('checkinDistractedBtn').addEventListener('click', openDistractionRescue);
             document.getElementById('distractedBtn').addEventListener('click', openDistractionRescue);
+            document.getElementById('distractedBtn').addEventListener('click', () => {
+                if (window.setCloudMood) window.setCloudMood('rain');
+                setTimeout(() => window.setCloudMood && window.setCloudMood(''), 2600);
+            });
 
             document.getElementById('closeRescueBtn').addEventListener('click', () => {
                 document.getElementById('rescueCard').classList.add('hidden');
@@ -2270,6 +2447,7 @@ ${personaObj.stylePrompt}
             document.getElementById('shrinkStepBtn').addEventListener('click', shrinkCurrentStep);
 
             document.getElementById('completeSpotlightStepBtn').addEventListener('click', () => {
+                if (window.setCloudMood) { window.setCloudMood('celebrate'); setTimeout(() => window.setCloudMood(''), 1800); }
                 const idx = state.steps.findIndex(s => !s.done);
                 if (idx !== -1) {
                     state.steps[idx].done = true;
@@ -2315,8 +2493,36 @@ ${personaObj.stylePrompt}
         window.addEventListener('DOMContentLoaded', () => {
             loadPrefs();
             applyTheme();
+            applyBackground();
+            document.body.classList.toggle('low-power', state.lowPower);
             updateVoiceUI();
             applyPersonaVisuals();
+            let installPrompt = null;
+            const installButton = document.getElementById('installAppBtn');
+            window.addEventListener('beforeinstallprompt', (event) => {
+                event.preventDefault(); installPrompt = event; installButton.classList.remove('hidden');
+            });
+            installButton.addEventListener('click', async () => {
+                if (!installPrompt) return;
+                installPrompt.prompt();
+                await installPrompt.userChoice;
+                installPrompt = null; installButton.classList.add('hidden');
+            });
+            window.addEventListener('appinstalled', () => installButton.classList.add('hidden'));
+            window.addEventListener('keydown', (event) => {
+                const target = event.target;
+                const typing = target && ['INPUT','TEXTAREA','SELECT'].includes(target.tagName);
+                if (event.key === 'Escape' && 'speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    if (window.setCloudMood) window.setCloudMood('');
+                }
+                if (event.code === 'Space' && !typing && !document.getElementById('stage2').classList.contains('hidden-stage')) {
+                    event.preventDefault(); togglePauseTimer();
+                }
+            });
+            const updateConnection = () => showToast(navigator.onLine ? 'عاد الاتصال بالشبكة ✓' : 'أنت غير متصل — سيستمر المؤقت محليًا');
+            window.addEventListener('online', updateConnection);
+            window.addEventListener('offline', updateConnection);
             updateLiveAiStatusUI();
             bindEvents();
             renderSessionsLog();
