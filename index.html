@@ -447,11 +447,11 @@
                 </button>
             </div>
 
-            <!-- Micro-steps List -->
+            <!-- Focus reminders list -->
             <div id="stepsContainer" class="space-y-3 bg-ivory/80 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/60 dark:border-slate-700/60">
                 <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">الخطوات المجهرية (الخطوة ١ دائماً دقيقتان فقط)</span>
-                    <button type="button" id="addManualStepBtn" class="text-xs font-bold text-sage dark:text-teal-400 hover:underline cursor-pointer shrink-0">+ إضافة خطوة</button>
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">تذكيرات التركيز</span>
+                    <button type="button" id="addManualStepBtn" class="text-xs font-bold text-sage dark:text-teal-400 hover:underline cursor-pointer shrink-0">+ إضافة تذكير</button>
                 </div>
                 <ul id="stage1StepsList" class="space-y-2"></ul>
                 <p id="emptyStepsHint" class="text-xs text-slate-400 text-center py-2">
@@ -613,7 +613,7 @@
             <!-- Current Step Spotlight -->
             <div class="bg-sage-soft/70 dark:bg-teal-950/30 border border-sage/20 dark:border-teal-800/50 rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
                 <div class="min-w-0 flex-1">
-                    <span class="text-[11px] font-bold text-sage dark:text-teal-400">ركّز على هذه الخطوة فقط الآن:</span>
+                    <span class="text-[11px] font-bold text-sage dark:text-teal-400">ركّز على هذا التذكير فقط الآن:</span>
                     <p id="currentStepSpotlight" class="text-sm sm:text-base font-extrabold text-slateDeep dark:text-white truncate mt-0.5"></p>
                 </div>
                 <button type="button" id="completeSpotlightStepBtn"
@@ -674,7 +674,7 @@
                     <!-- Interactive Micro-Steps -->
                     <div class="bg-white dark:bg-nightCard rounded-3xl p-5 shadow-sm border border-slate-200/70 dark:border-slate-700/80 space-y-3">
                         <div class="flex items-center justify-between">
-                            <h3 class="text-sm font-extrabold text-slateDeep dark:text-white">خطواتك الصغيرة</h3>
+                            <h3 class="text-sm font-extrabold text-slateDeep dark:text-white">تذكيراتك</h3>
                             <span id="stepsProgressBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sage-soft dark:bg-teal-950 text-sage dark:text-teal-300">0 / 0</span>
                         </div>
                         <ul id="activeStepsList" class="space-y-2 max-h-40 overflow-y-auto pl-1"></ul>
