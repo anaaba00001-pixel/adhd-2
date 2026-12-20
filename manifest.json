@@ -1,0 +1,11 @@
+{
+  "name": "رفيق التركيز | AI Focusmate",
+  "short_name": "رفيق التركيز",
+  "description": "رفيق ذكاء اصطناعي حي للمضاعفة الجسدية (Body Doubling) وكسر شلل البداية لذوي ADHD.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#0F766E"
+}

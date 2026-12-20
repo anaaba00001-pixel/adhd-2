@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رفيق التركيز | AI Focusmate Live</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF9F6',
+                        slateDeep: '#1E293B',
+                        nightBg: '#0F172A',
+                        nightCard: '#1E293B',
+                        sage: {
+                            DEFAULT: '#0F766E',
+                            light: '#CCFBF1',
+                            soft: '#F0FDFA',
+                            dark: '#115E59'
+                        },
+                        amberWarm: {
+                            DEFAULT: '#D97706',
+                            light: '#FEF3C7',
+                            soft: '#FFFBEB'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #1E293B;
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        html.dark body {
+            background-color: #0F172A;
+            color: #F1F5F9;
+        }
+
+        /* Serene AI Presence Orb Animation */
+        .ai-orb-container {
+            position: relative;
+            width: 84px;
+            height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-orb-core {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #5EEAD4, #0F766E 70%, #115E59);
+            box-shadow: 0 0 24px rgba(15, 118, 110, 0.35);
+            animation: orbBreathe 4.5s ease-in-out infinite;
+            z-index: 2;
+            transition: background 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .orb-energetic .ai-orb-core {
+            background: radial-gradient(circle at 35% 35%, #FDE68A, #D97706 70%, #B45309);
+            box-shadow: 0 0 26px rgba(217, 119, 6, 0.4);
+        }
+
+        .orb-direct .ai-orb-core {
+            background: radial-gradient(circle at 35% 35%, #93C5FD, #2563EB 70%, #1D4ED8);
+            box-shadow: 0 0 26px rgba(37, 99, 235, 0.4);
+        }
+
+        .orb-thinking .ai-orb-core {
+            animation: orbThink 1.1s ease-in-out infinite;
+        }
+
+        .ai-orb-ring-1, .ai-orb-ring-2 {
+            position: absolute;
+            border-radius: 50%;
+            border: 1.5px solid rgba(15, 118, 110, 0.25);
+            pointer-events: none;
+        }
+
+        .orb-energetic .ai-orb-ring-1 { border-color: rgba(217, 119, 6, 0.3); }
+        .orb-direct .ai-orb-ring-1 { border-color: rgba(37, 99, 235, 0.3); }
+
+        .ai-orb-ring-1 {
+            width: 64px;
+            height: 64px;
+            animation: ringPulse 4.5s ease-in-out infinite;
+        }
+
+        .ai-orb-ring-2 {
+            width: 82px;
+            height: 82px;
+            border-color: rgba(217, 119, 6, 0.18);
+            animation: ringPulse 4.5s ease-in-out infinite 1.2s;
+        }
+
+        @keyframes orbBreathe {
+            0%, 100% { transform: scale(0.93); opacity: 0.92; }
+            50% { transform: scale(1.09); opacity: 1; }
+        }
+
+        @keyframes orbThink {
+            0%, 100% { transform: scale(0.88); filter: brightness(1); }
+            50% { transform: scale(1.16); filter: brightness(1.25); }
+        }
+
+        @keyframes ringPulse {
+            0%, 100% { transform: scale(0.92); opacity: 0.35; }
+            50% { transform: scale(1.13); opacity: 0.85; }
+        }
+
+        .breath-circle {
+            transition: transform 4s ease-in-out, background-color 1s ease;
+        }
+
+        @keyframes popSparkle {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.25); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .sparkle-pop {
+            animation: popSparkle 0.35s ease-out forwards;
+        }
+
+        .stage-panel {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .hidden-stage {
+            display: none !important;
+        }
+
+        input[type="range"] {
+            accent-color: #0F766E;
+        }
+
+        .timer-ring-circle {
+            transition: stroke-dashoffset 0.5s linear, stroke 0.4s ease;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        body.zen-mode header,
+        body.zen-mode #historySection,
+        body.zen-mode footer {
+            opacity: 0.18;
+            transition: opacity 0.3s ease;
+        }
+        body.zen-mode header:hover,
+        body.zen-mode #historySection:hover {
+            opacity: 1;
+        }
+    </style>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0F766E">
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-sage-light selection:text-sage-dark">
+
+    <!-- Lightweight Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Non-intrusive Toast Notification -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slateDeep dark:bg-slate-100 text-white dark:text-slateDeep text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-xs sm:max-w-md">
+    </div>
+
+    <!-- Settings & Live AI Connection Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-nightCard rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-slateDeep dark:text-white">إعدادات رفيق التركيز والذكاء الحي</h3>
+                <button type="button" id="closeSettingsBtn" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slateDeep dark:hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+
+            <!-- Live AI Connection Section -->
+            <div class="p-4 rounded-2xl bg-sage-soft/70 dark:bg-teal-950/40 border border-sage/25 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-extrabold text-sage-dark dark:text-teal-200">⚡ اتصال الذكاء الاصطناعي الحي (Gemini)</span>
+                    <span id="modalAiStatusBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amberWarm-soft text-amberWarm">وضع محلي</span>
+                </div>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    لتفعيل محادثة حقيقية مع رفيقك وتفكيك مخصص بالذكاء الاصطناعي الآن، الصق مفتاح Gemini المجاني من
+                    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="underline font-bold text-sage dark:text-teal-300">Google AI Studio</a>
+                    (يُحفظ في متصفحك فقط)، أو اترك رابط الخادم الوسيط عند النشر على Vercel.
+                </p>
+
+                <div class="space-y-1.5">
+                    <label for="apiKeyInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300">مفتاح Gemini API:</label>
+                    <input id="apiKeyInput" type="password" dir="ltr" placeholder="AIzaSy..."
+                        class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slateDeep dark:text-white outline-none focus:border-sage" />
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="proxyUrlInput" class="block text-xs font-bold text-slate-600 dark:text-slate-300">أو رابط خادم وسيط (للنشر العام بدون مفتاح في المتصفح):</label>
+                    <input id="proxyUrlInput" type="text" dir="ltr" placeholder="/api/gemini"
+                        class="w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slateDeep dark:text-white outline-none focus:border-sage" />
+                </div>
+
+                <button type="button" id="testAiBtn" class="w-full py-2 rounded-xl bg-white dark:bg-slate-800 border border-sage/40 text-sage-dark dark:text-teal-200 font-bold text-xs hover:bg-sage-light/40 transition cursor-pointer">
+                    🔍 اختبار اتصال الذكاء الحي الآن
+                </button>
+                <p id="testAiResult" class="hidden text-xs font-bold text-center"></p>
+            </div>
+
+            <!-- Companion Persona -->
+            <div class="space-y-2">
+                <label class="block text-sm font-bold text-slate-600 dark:text-slate-300">شخصية الرفيق:</label>
+                <div class="grid grid-cols-3 gap-2" id="personaButtons">
+                    <button type="button" data-persona="calm" class="persona-btn p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer">
+                        🌿 هادئ ولطيف
+                    </button>
+                    <button type="button" data-persona="energetic" class="persona-btn p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer">
+                        ✨ مشجع وحماسي
+                    </button>
+                    <button type="button" data-persona="direct" class="persona-btn p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer">
+                        🎯 عملي ومباشر
+                    </button>
+                </div>
+            </div>
+
+            <!-- Daily Goal -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                    <label for="dailyGoalRange" class="text-sm font-bold text-slate-600 dark:text-slate-300">هدفك اليومي للجلسات:</label>
+                    <span id="dailyGoalValue" class="text-sm font-extrabold text-sage dark:text-teal-400">3 جلسات</span>
+                </div>
+                <input id="dailyGoalRange" type="range" min="1" max="8" value="3" class="w-full h-1.5 rounded-lg cursor-pointer" />
+            </div>
+
+            <div class="flex items-center gap-2.5 pt-2">
+                <button type="button" id="saveSettingsBtn" class="flex-1 py-2.5 rounded-xl bg-sage hover:bg-sage-dark text-white font-bold text-sm transition cursor-pointer">
+                    حفظ الإعدادات
+                </button>
+                <button type="button" id="clearHistoryAskBtn" class="px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 font-bold text-xs hover:bg-red-100 transition cursor-pointer">
+                    مسح السجل
+                </button>
+            </div>
+
+            <!-- In-modal confirmation for clearing history -->
+            <div id="clearConfirmBox" class="hidden p-3 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-red-700 dark:text-red-300">هل تريد مسح كل سجل الجلسات؟</span>
+                <div class="flex gap-1.5">
+                    <button type="button" id="confirmClearYesBtn" class="px-3 py-1 rounded-lg bg-red-600 text-white text-xs font-bold cursor-pointer">نعم</button>
+                    <button type="button" id="confirmClearNoBtn" class="px-3 py-1 rounded-lg bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold cursor-pointer">إلغاء</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Utility Bar -->
+    <header class="w-full max-w-3xl mx-auto px-4 pt-5 pb-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+            <div class="w-3 h-3 rounded-full bg-sage animate-pulse"></div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slateDeep dark:text-white tracking-tight">رفيق التركيز</h1>
+            <!-- Live AI Status Pill (Clickable to connect) -->
+            <button id="liveAiStatusBtn" type="button" title="حالة الذكاء الاصطناعي الحي"
+                class="flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amberWarm-soft dark:bg-amber-950/50 border border-amberWarm/30 text-amberWarm dark:text-amber-300 hover:opacity-90 transition cursor-pointer">
+                <span id="liveAiDot" class="w-2 h-2 rounded-full bg-amberWarm"></span>
+                <span id="liveAiLabel">فعّل الذكاء الحي ✨</span>
+            </button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+            <!-- Today's Stats Pill -->
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-nightCard border border-slate-200/80 dark:border-slate-700 shadow-xs text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300" title="جلسات اليوم والدقائق المنجزة">
+                <span class="text-amberWarm">✦</span>
+                <span id="todayCount" class="font-extrabold text-slateDeep dark:text-white">0</span>
+                <span class="text-slate-400">/</span>
+                <span id="todayGoalBadge" class="text-xs text-slate-500 dark:text-slate-400">3</span>
+                <span class="text-slate-300 dark:text-slate-600 mx-0.5">|</span>
+                <span id="todayMinsCount" class="font-bold text-sage dark:text-teal-400">0 د</span>
+            </div>
+
+            <!-- Voice Companion Toggle -->
+            <button id="voiceToggleBtn" type="button"
+                class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sage-soft dark:bg-teal-950/60 border border-sage/20 dark:border-teal-700/50 text-sage-dark dark:text-teal-200 text-xs font-bold hover:bg-sage-light/60 transition cursor-pointer">
+                <span id="voiceIcon">🔊</span>
+                <span id="voiceLabel" class="hidden sm:inline">الصوت: مفعل</span>
+            </button>
+
+            <!-- Dark Mode Toggle -->
+            <button id="themeToggleBtn" type="button" title="الوضع الليلي الهادئ"
+                class="w-9 h-9 rounded-full bg-white dark:bg-nightCard border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-sm hover:border-sage transition cursor-pointer">
+                <span id="themeIcon">🌙</span>
+            </button>
+
+            <!-- Settings Button -->
+            <button id="openSettingsBtn" type="button" title="الإعدادات واتصال الذكاء الحي"
+                class="w-9 h-9 rounded-full bg-white dark:bg-nightCard border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-sm hover:border-sage transition cursor-pointer">
+                ⚙️
+            </button>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <main class="w-full max-w-2xl mx-auto px-4 py-3 flex-1 flex flex-col justify-center">
+
+        <!-- ========================================== -->
+        <!-- STAGE 1: CHECK-IN & AI TASK BREAKDOWN      -->
+        <!-- ========================================== -->
+        <section id="stage1" class="stage-panel bg-white dark:bg-nightCard rounded-3xl p-5 sm:p-8 shadow-sm border border-slate-200/70 dark:border-slate-700/80 space-y-6">
+            <div class="text-center space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amberWarm-soft dark:bg-amber-950/50 text-amberWarm dark:text-amber-300 text-xs font-bold">
+                    <span>طقس البداية الهادئ</span>
+                    <span>•</span>
+                    <span id="stage1PersonaLabel">رفيق هادئ ولطيف 🌿</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slateDeep dark:text-white leading-snug">
+                    ما هي المهمة التي تستصعب بدءها الآن؟
+                </h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400">لا تحتاج لإنجازها كاملة، سنكسر الجمود بخطوة مجهرية مدتها دقيقتان فقط.</p>
+            </div>
+
+            <!-- Energy Level Selector -->
+            <div class="space-y-2">
+                <span class="block text-xs font-bold text-slate-500 dark:text-slate-400">مستوى طاقتك الآن (نكيّف الجلسة على مقاسك):</span>
+                <div class="grid grid-cols-3 gap-2" id="energyPills">
+                    <button type="button" data-energy="low"
+                        class="energy-pill py-2 px-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm hover:border-sage/50 transition cursor-pointer">
+                        🪫 طاقة منخفضة
+                    </button>
+                    <button type="button" data-energy="medium"
+                        class="energy-pill py-2 px-2.5 rounded-2xl border-2 border-sage bg-sage-soft dark:bg-teal-950/60 text-sage-dark dark:text-teal-200 font-bold text-xs sm:text-sm transition cursor-pointer">
+                        🔋 طاقة متوسطة
+                    </button>
+                    <button type="button" data-energy="high"
+                        class="energy-pill py-2 px-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm hover:border-sage/50 transition cursor-pointer">
+                        ⚡ طاقة عالية
+                    </button>
+                </div>
+            </div>
+
+            <!-- Task Input + Microphone -->
+            <div class="space-y-2.5">
+                <div class="relative flex items-center gap-2">
+                    <input id="taskInput" type="text" placeholder="مثال: كتابة التقرير، ترتيب المكتب، مذاكرة الفصل الأول..."
+                        class="w-full bg-ivory dark:bg-slate-800/80 border-2 border-slate-200 dark:border-slate-700 focus:border-sage focus:bg-white dark:focus:bg-slate-800 rounded-2xl px-4 py-3.5 text-base text-slateDeep dark:text-white placeholder:text-slate-400 outline-none transition" />
+                    <button id="micBtn" type="button" title="تحدث لتسجيل مهمتك"
+                        class="shrink-0 w-13 h-13 p-3.5 rounded-2xl bg-ivory dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 hover:border-sage text-slate-600 dark:text-slate-300 hover:text-sage transition flex items-center justify-center cursor-pointer">
+                        <span id="micIcon" class="text-xl">🎙️</span>
+                    </button>
+                </div>
+
+                <!-- Quick-Start Templates -->
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[11px] font-bold text-slate-400 ml-1">بداية سريعة:</span>
+                    <button type="button" data-template="كتابة تقرير عمل" class="template-chip text-xs px-2.5 py-1 rounded-full bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sage hover:text-sage transition cursor-pointer">📝 كتابة تقرير</button>
+                    <button type="button" data-template="مذاكرة فصل دراسي" class="template-chip text-xs px-2.5 py-1 rounded-full bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sage hover:text-sage transition cursor-pointer">📚 مذاكرة فصل</button>
+                    <button type="button" data-template="ترتيب المكتب والغرفة" class="template-chip text-xs px-2.5 py-1 rounded-full bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sage hover:text-sage transition cursor-pointer">🧹 ترتيب المكتب</button>
+                    <button type="button" data-template="الرد على الرسائل والإيميلات المؤجلة" class="template-chip text-xs px-2.5 py-1 rounded-full bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sage hover:text-sage transition cursor-pointer">✉️ الرد على الرسائل</button>
+                    <button type="button" data-template="العمل على مشروع برمجي أو تصميم" class="template-chip text-xs px-2.5 py-1 rounded-full bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sage hover:text-sage transition cursor-pointer">💻 مشروع / كود</button>
+                </div>
+            </div>
+
+            <!-- AI Breakdown Button -->
+            <div>
+                <button id="breakdownBtn" type="button"
+                    class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-amberWarm-soft dark:bg-amber-950/40 hover:bg-amberWarm-light dark:hover:bg-amber-950/70 border border-amberWarm/30 text-amberWarm dark:text-amber-300 font-bold text-sm sm:text-base transition cursor-pointer">
+                    <span id="breakdownSpinner" class="hidden animate-spin">⏳</span>
+                    <span>فكّك المهمة إلى خطوات مجهرية ✨</span>
+                </button>
+            </div>
+
+            <!-- Micro-steps List -->
+            <div id="stepsContainer" class="space-y-3 bg-ivory/80 dark:bg-slate-800/50 rounded-2xl p-4 border border-slate-200/60 dark:border-slate-700/60">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-500 dark:text-slate-400">الخطوات المجهرية (الخطوة ١ دائماً دقيقتان فقط)</span>
+                    <button type="button" id="addManualStepBtn" class="text-xs font-bold text-sage dark:text-teal-400 hover:underline cursor-pointer shrink-0">+ إضافة خطوة</button>
+                </div>
+                <ul id="stage1StepsList" class="space-y-2"></ul>
+                <p id="emptyStepsHint" class="text-xs text-slate-400 text-center py-2">
+                    اختر قالباً سريعاً أو اضغط «فكّك المهمة» أعلاه لتسهيل البدء فوراً.
+                </p>
+            </div>
+
+            <!-- Duration Selector Pills -->
+            <div class="space-y-2.5">
+                <label class="block text-sm font-bold text-slate-600 dark:text-slate-300">مدة الجلسة:</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="durationPills">
+                    <button type="button" data-mins="2"
+                        class="duration-pill px-3 py-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-sage/50 transition cursor-pointer">
+                        2 دقائق <span class="block text-[11px] font-normal text-slate-500 dark:text-slate-400">قاعدة الدقيقتين</span>
+                    </button>
+                    <button type="button" data-mins="15"
+                        class="duration-pill px-3 py-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-sage/50 transition cursor-pointer">
+                        15 دقيقة <span class="block text-[11px] font-normal text-slate-500 dark:text-slate-400">انطلاقة سريعة</span>
+                    </button>
+                    <button type="button" data-mins="25"
+                        class="duration-pill px-3 py-2.5 rounded-2xl border-2 border-sage bg-sage-soft dark:bg-teal-950/60 text-sage-dark dark:text-teal-200 font-bold text-sm transition cursor-pointer">
+                        25 دقيقة <span class="block text-[11px] font-normal text-sage dark:text-teal-400">جلسة متوازنة</span>
+                    </button>
+                    <button type="button" data-mins="50"
+                        class="duration-pill px-3 py-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-sage/50 transition cursor-pointer">
+                        50 دقيقة <span class="block text-[11px] font-normal text-slate-500 dark:text-slate-400">تركيز عميق</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Prominent Start Button -->
+            <button id="startSessionBtn" type="button"
+                class="w-full py-4 rounded-2xl bg-sage hover:bg-sage-dark text-white font-extrabold text-lg shadow-md shadow-sage/20 transition transform active:scale-[0.99] cursor-pointer">
+                ابدأ الجلسة مع رفيقك
+            </button>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- STAGE 2: ACTIVE FOCUS SESSION              -->
+        <!-- ========================================== -->
+        <section id="stage2" class="stage-panel hidden-stage space-y-5">
+
+            <!-- AI Presence & Live Co-Working Card -->
+            <div class="bg-white dark:bg-nightCard rounded-3xl p-5 shadow-sm border border-slate-200/70 dark:border-slate-700/80 space-y-4 relative">
+                <button type="button" id="zenModeBtn" title="وضع التركيز بدون تشتيت"
+                    class="absolute top-3.5 left-3.5 text-xs font-bold px-2.5 py-1 rounded-full bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 hover:border-sage transition cursor-pointer">
+                    🫧 وضع هادئ
+                </button>
+
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <div id="aiOrbWrapper" class="ai-orb-container shrink-0">
+                        <div class="ai-orb-ring-2"></div>
+                        <div class="ai-orb-ring-1"></div>
+                        <div class="ai-orb-core"></div>
+                    </div>
+                    <div class="text-center sm:text-right flex-1 space-y-1.5 pl-0 sm:pl-20">
+                        <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+                            <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+                            <span id="companionStatusText" class="text-xs font-bold text-sage dark:text-teal-400">رفيقك يعمل بجانبك بهدوء...</span>
+                        </div>
+                        <p id="aiLiveMessage" class="text-sm sm:text-base font-bold text-slateDeep dark:text-white leading-relaxed">
+                            أهلاً بك! خذ نفساً عميقاً وابدأ بالخطوة الأولى فقط، أنا هنا معك.
+                        </p>
+                        <p id="companionActivityText" class="text-xs text-slate-400 dark:text-slate-400">
+                            ☕ رفيقك يرتب أوراقه ويستعد للبدء معك...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- LIVE AI CONVERSATION BAR (Text + Voice) -->
+                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-slate-500 dark:text-slate-400">💬 تحدث مع رفيقك مباشرة (كتابة أو بالصوت)</span>
+                        <button type="button" id="toggleChatHistoryBtn" class="text-[11px] font-bold text-sage dark:text-teal-400 hover:underline cursor-pointer">
+                            إظهار المحادثة (0)
+                        </button>
+                    </div>
+
+                    <!-- Collapsible Live Chat Messages -->
+                    <div id="liveChatFeed" class="hidden max-h-44 overflow-y-auto space-y-2 bg-ivory/80 dark:bg-slate-900/50 rounded-2xl p-3 border border-slate-200/60 dark:border-slate-700/60">
+                        <p class="text-xs text-slate-400 text-center py-1">تحدث مع رفيقك في أي لحظة وسيجيبك فوراً بدون لوم.</p>
+                    </div>
+
+                    <!-- Quick One-Tap Prompts -->
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" data-quick="أشعر بثقل البداية ولا أعرف من أين أبدأ الآن" class="quick-chat-btn text-[11px] font-bold px-2.5 py-1 rounded-full bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sage hover:text-sage transition cursor-pointer">🧱 ثقل البداية</button>
+                        <button type="button" data-quick="أعطني دفعة تشجيع سريعة لأكمل" class="quick-chat-btn text-[11px] font-bold px-2.5 py-1 rounded-full bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sage hover:text-sage transition cursor-pointer">✨ شجعني</button>
+                        <button type="button" data-quick="علقت في الخطوة الحالية وأحتاج فكرة بسيطة لأكمل" class="quick-chat-btn text-[11px] font-bold px-2.5 py-1 rounded-full bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sage hover:text-sage transition cursor-pointer">💡 علقت هنا</button>
+                        <button type="button" data-quick="أنجزت جزءاً جيداً للتو!" class="quick-chat-btn text-[11px] font-bold px-2.5 py-1 rounded-full bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-sage hover:text-sage transition cursor-pointer">🎉 أنجزت جزءاً</button>
+                    </div>
+
+                    <!-- Chat Input Row -->
+                    <div class="flex items-center gap-2">
+                        <input id="liveChatInput" type="text" placeholder="قل لرفيقك ما تشعر به أو اسأله عن خطوتك..."
+                            class="flex-1 bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-sage rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slateDeep dark:text-white outline-none transition" />
+                        <button type="button" id="liveChatMicBtn" title="تحدث صوتياً مع رفيقك"
+                            class="w-9 h-9 rounded-xl bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-sage flex items-center justify-center text-sm cursor-pointer shrink-0">
+                            <span id="liveChatMicIcon">🎙️</span>
+                        </button>
+                        <button type="button" id="liveChatSendBtn"
+                            class="px-4 py-2 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs sm:text-sm font-bold transition cursor-pointer shrink-0">
+                            إرسال
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mid-Session Gentle Check-in Card (Hidden by default) -->
+            <div id="gentleCheckinCard" class="hidden bg-amberWarm-soft dark:bg-amber-950/40 border-2 border-amberWarm/30 rounded-3xl p-5 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-amberWarm dark:text-amber-300">تفقد لطيف في منتصف الجلسة ✨</span>
+                    <button type="button" id="dismissCheckinBtn" class="text-xs text-slate-400 hover:text-slate-600 cursor-pointer">إغلاق</button>
+                </div>
+                <p id="checkinPromptText" class="text-base font-bold text-slateDeep dark:text-white">كيف الوضع؟ هل ما زلت على المسار؟</p>
+                <div class="flex flex-wrap gap-2.5">
+                    <button type="button" id="checkinOnTrackBtn"
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-sage text-white font-bold text-sm hover:bg-sage-dark transition cursor-pointer">
+                        مستمر 💪
+                    </button>
+                    <button type="button" id="checkinDistractedBtn"
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-white dark:bg-slate-800 border border-amberWarm/40 text-amberWarm dark:text-amber-300 font-bold text-sm hover:bg-amberWarm-light transition cursor-pointer">
+                        تشتتّ قليلاً 🌀
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gentle Distraction Rescue Drawer (Hidden by default) -->
+            <div id="rescueCard" class="hidden bg-sage-soft dark:bg-teal-950/50 border-2 border-sage/30 rounded-3xl p-5 shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-sage dark:text-teal-300">🛟 إنقاذ لطيف بدون أي لوم</span>
+                    <button type="button" id="closeRescueBtn" class="text-xs font-bold text-slate-500 hover:text-slateDeep dark:hover:text-white cursor-pointer">عدت للتركيز ✓</button>
+                </div>
+                <p id="rescueMessageText" class="text-sm sm:text-base font-bold text-slateDeep dark:text-white leading-relaxed"></p>
+
+                <!-- Interactive 15s Breathing Reset -->
+                <div id="breathingBox" class="hidden flex flex-col items-center justify-center py-3 space-y-3 bg-white/70 dark:bg-slate-900/50 rounded-2xl">
+                    <div id="breathVisual" class="breath-circle w-20 h-20 rounded-full bg-sage/20 border-2 border-sage flex items-center justify-center text-xs font-extrabold text-sage-dark dark:text-teal-200">
+                        شهيق
+                    </div>
+                    <span id="breathCountdown" class="text-xs font-bold text-slate-500 dark:text-slate-300">خذ نفساً هادئاً...</span>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" id="startBreathBtn"
+                        class="flex-1 py-2 px-3 rounded-xl bg-white dark:bg-slate-800 border border-sage/30 text-sage-dark dark:text-teal-200 text-xs font-bold hover:bg-sage-light/50 transition cursor-pointer">
+                        🌬️ تنفس 15 ثانية
+                    </button>
+                    <button type="button" id="shrinkStepBtn"
+                        class="flex-1 py-2 px-3 rounded-xl bg-white dark:bg-slate-800 border border-amberWarm/30 text-amberWarm dark:text-amber-300 text-xs font-bold hover:bg-amberWarm-soft transition cursor-pointer">
+                        🔬 صغّر الخطوة الحالية
+                    </button>
+                </div>
+            </div>
+
+            <!-- Current Step Spotlight -->
+            <div class="bg-sage-soft/70 dark:bg-teal-950/30 border border-sage/20 dark:border-teal-800/50 rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                    <span class="text-[11px] font-bold text-sage dark:text-teal-400">ركّز على هذه الخطوة فقط الآن:</span>
+                    <p id="currentStepSpotlight" class="text-sm sm:text-base font-extrabold text-slateDeep dark:text-white truncate mt-0.5"></p>
+                </div>
+                <button type="button" id="completeSpotlightStepBtn"
+                    class="shrink-0 px-3.5 py-2 rounded-xl bg-sage hover:bg-sage-dark text-white text-xs font-bold transition cursor-pointer">
+                    أنجزتها ✓
+                </button>
+            </div>
+
+            <!-- Main Timer & Checklist Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Visual SVG Countdown Timer Card -->
+                <div class="bg-white dark:bg-nightCard rounded-3xl p-6 shadow-sm border border-slate-200/70 dark:border-slate-700/80 flex flex-col items-center justify-center space-y-5">
+                    <div class="text-center">
+                        <span class="text-xs font-bold text-slate-400">المهمة الحالية</span>
+                        <h3 id="activeTaskTitle" class="text-base font-extrabold text-slateDeep dark:text-white mt-0.5 line-clamp-2"></h3>
+                    </div>
+
+                    <!-- SVG Circular Ring -->
+                    <div class="relative w-48 h-48 flex items-center justify-center">
+                        <svg class="w-full h-full" viewBox="0 0 180 180">
+                            <circle cx="90" cy="90" r="80" fill="none" stroke="currentColor" class="text-slate-100 dark:text-slate-800" stroke-width="10" />
+                            <circle id="timerProgressCircle" class="timer-ring-circle" cx="90" cy="90" r="80"
+                                fill="none" stroke="#0F766E" stroke-width="10" stroke-linecap="round"
+                                stroke-dasharray="502.65" stroke-dashoffset="0" />
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="timerDisplay" class="text-4xl font-extrabold text-slateDeep dark:text-white tracking-wider tabular-nums">25:00</span>
+                            <span id="timerSubLabel" class="text-xs font-medium text-slate-400 mt-1">الوقت المتبقي</span>
+                        </div>
+                    </div>
+
+                    <!-- Timer Controls -->
+                    <div class="w-full grid grid-cols-2 gap-2">
+                        <button id="pauseResumeBtn" type="button"
+                            class="py-2.5 px-3 rounded-xl bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slateDeep dark:text-white font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer">
+                            إيقاف مؤقت
+                        </button>
+                        <button id="distractedBtn" type="button"
+                            class="py-2.5 px-3 rounded-xl bg-amberWarm-soft dark:bg-amber-950/40 border border-amberWarm/30 text-amberWarm dark:text-amber-300 font-bold text-sm hover:bg-amberWarm-light transition cursor-pointer">
+                            تشتتّ قليلاً 🌀
+                        </button>
+                    </div>
+
+                    <div class="w-full flex items-center justify-between gap-2 pt-1">
+                        <button id="addFiveMinsBtn" type="button"
+                            class="flex-1 py-2 rounded-xl text-xs font-bold text-sage dark:text-teal-400 bg-sage-soft/60 dark:bg-teal-950/40 hover:bg-sage-soft transition cursor-pointer">
+                            + 5 دقائق
+                        </button>
+                        <button id="finishEarlyBtn" type="button"
+                            class="flex-1 py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-sage hover:bg-ivory dark:hover:bg-slate-800 transition cursor-pointer">
+                            أنهيت مبكراً ✓
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Micro-Steps + Ambient Sound + Brain Dump -->
+                <div class="flex flex-col gap-4">
+                    <!-- Interactive Micro-Steps -->
+                    <div class="bg-white dark:bg-nightCard rounded-3xl p-5 shadow-sm border border-slate-200/70 dark:border-slate-700/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold text-slateDeep dark:text-white">خطواتك الصغيرة</h3>
+                            <span id="stepsProgressBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sage-soft dark:bg-teal-950 text-sage dark:text-teal-300">0 / 0</span>
+                        </div>
+                        <ul id="activeStepsList" class="space-y-2 max-h-40 overflow-y-auto pl-1"></ul>
+                    </div>
+
+                    <!-- Ambient Sound Synthesizer -->
+                    <div class="bg-white dark:bg-nightCard rounded-3xl p-5 shadow-sm border border-slate-200/70 dark:border-slate-700/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold text-slateDeep dark:text-white">أصوات محيطة للتركيز</h3>
+                            <span id="activeSoundLabel" class="text-xs font-bold text-sage dark:text-teal-400">صمت</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="soundButtons">
+                            <button type="button" data-sound="brown" class="sound-btn px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-sage transition cursor-pointer">🌊 ضوضاء بنية</button>
+                            <button type="button" data-sound="rain" class="sound-btn px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-sage transition cursor-pointer">🌧️ مطر هادئ</button>
+                            <button type="button" data-sound="pink" class="sound-btn px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-sage transition cursor-pointer">🍃 هواء / مكتبة</button>
+                            <button type="button" data-sound="warm" class="sound-btn px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-sage transition cursor-pointer">🔥 موقد دافئ</button>
+                            <button type="button" data-sound="hum" class="sound-btn px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-sage transition cursor-pointer">🎧 همهمة تركيز</button>
+                            <button type="button" data-sound="none" class="sound-btn px-2.5 py-2 rounded-xl border-2 border-sage bg-sage-soft dark:bg-teal-950/60 text-xs font-bold text-sage-dark dark:text-teal-200 transition cursor-pointer">🔇 صمت</button>
+                        </div>
+                        <div class="flex items-center gap-3 pt-1">
+                            <span class="text-xs text-slate-400">الصوت</span>
+                            <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.35" class="flex-1 h-1.5 rounded-lg cursor-pointer" />
+                        </div>
+                    </div>
+
+                    <!-- ADHD Brain Dump / Parking Lot -->
+                    <div class="bg-white dark:bg-nightCard rounded-3xl p-4 shadow-sm border border-slate-200/70 dark:border-slate-700/80 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-extrabold text-slateDeep dark:text-white">💡 موقف الأفكار المشتتة (اركنها هنا وأكمل)</h3>
+                            <span id="parkingCount" class="text-[11px] font-bold text-slate-400">0</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <input id="parkingInput" type="text" placeholder="فكرة عابرة؟ اكتبها هنا لكي لا تنساها..."
+                                class="flex-1 bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slateDeep dark:text-white outline-none focus:border-sage" />
+                            <button type="button" id="addParkingBtn"
+                                class="px-3.5 py-2 rounded-xl bg-slateDeep dark:bg-teal-700 text-white text-xs font-bold hover:opacity-90 transition cursor-pointer">
+                                اركنها
+                            </button>
+                        </div>
+                        <ul id="parkingList" class="space-y-1.5 max-h-24 overflow-y-auto"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- STAGE 3: DOPAMINE WRAP-UP & CELEBRATION    -->
+        <!-- ========================================== -->
+        <section id="stage3" class="stage-panel hidden-stage bg-white dark:bg-nightCard rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/70 dark:border-slate-700/80 text-center space-y-6">
+            <div class="space-y-2">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amberWarm-soft dark:bg-amber-950/50 text-3xl mx-auto">
+                    🎉
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slateDeep dark:text-white">أحسنت! انتهت الجلسة</h2>
+                <p id="wrapupTaskSummary" class="text-sm text-slate-500 dark:text-slate-400"></p>
+            </div>
+
+            <!-- Guilt-free Progress Question -->
+            <div id="wrapupChoiceBox" class="space-y-3">
+                <p class="text-base font-bold text-slateDeep dark:text-white">كيف كانت الجلسة؟ (كل تقدم يُحسب!)</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <button type="button" data-status="أنجزتها بالكامل 🌟" class="wrapup-status-btn p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-sage hover:bg-sage-soft dark:hover:bg-teal-950/50 font-bold text-sm text-slateDeep dark:text-white transition cursor-pointer">
+                        أنجزتها بالكامل 🌟
+                    </button>
+                    <button type="button" data-status="أنجزت جزءاً منها 🌱" class="wrapup-status-btn p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-sage hover:bg-sage-soft dark:hover:bg-teal-950/50 font-bold text-sm text-slateDeep dark:text-white transition cursor-pointer">
+                        أنجزت جزءاً منها 🌱
+                    </button>
+                    <button type="button" data-status="مجرد البدء إنجاز! 💛" class="wrapup-status-btn p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-amberWarm hover:bg-amberWarm-soft dark:hover:bg-amber-950/40 font-bold text-sm text-slateDeep dark:text-white transition cursor-pointer">
+                        مجرد البدء إنجاز! 💛
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Celebration Message Box -->
+            <div id="aiCelebrationBox" class="hidden bg-sage-soft dark:bg-teal-950/40 border border-sage/20 dark:border-teal-800 rounded-2xl p-5 space-y-2">
+                <span class="text-xs font-bold text-sage dark:text-teal-400">رسالة من رفيقك</span>
+                <p id="aiCelebrationText" class="text-base font-bold text-slateDeep dark:text-white leading-relaxed"></p>
+            </div>
+
+            <!-- Parked Thoughts Review -->
+            <div id="wrapupParkingBox" class="hidden text-right bg-ivory dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-slateDeep dark:text-white">💡 الأفكار التي ركنتها أثناء الجلسة:</span>
+                    <button type="button" id="copyParkingBtn" class="text-xs font-bold text-sage dark:text-teal-400 hover:underline cursor-pointer">نسخ الكل</button>
+                </div>
+                <ul id="wrapupParkingList" class="space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside"></ul>
+            </div>
+
+            <!-- Guided 5-Min Break Box -->
+            <div id="breakTimerBox" class="hidden bg-amberWarm-soft dark:bg-amber-950/40 border border-amberWarm/30 rounded-2xl p-4 space-y-2">
+                <span class="text-xs font-bold text-amberWarm dark:text-amber-300">☕ استراحة قصيرة لتجديد الدوبامين</span>
+                <div id="breakTimerDisplay" class="text-3xl font-extrabold text-slateDeep dark:text-white tabular-nums">05:00</div>
+                <p class="text-xs text-slate-500 dark:text-slate-300">اشرب ماءً، حرك كتفيك، أو ابتعد عن الشاشة قليلاً.</p>
+                <button type="button" id="stopBreakBtn" class="text-xs font-bold text-amberWarm hover:underline cursor-pointer">إنهاء الاستراحة</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" id="startBreakBtn"
+                    class="py-3.5 rounded-2xl bg-amberWarm-soft dark:bg-amber-950/40 border border-amberWarm/30 text-amberWarm dark:text-amber-300 font-extrabold text-sm hover:bg-amberWarm-light transition cursor-pointer">
+                    ☕ استراحة 5 دقائق
+                </button>
+                <button type="button" id="newSessionBtn"
+                    class="py-3.5 rounded-2xl bg-sage hover:bg-sage-dark text-white font-extrabold text-base transition cursor-pointer">
+                    بدء جلسة جديدة
+                </button>
+            </div>
+        </section>
+
+        <!-- Daily Progress & Recent Sessions Log -->
+        <section id="historySection" class="mt-6 space-y-3">
+            <div class="bg-white/90 dark:bg-nightCard/90 rounded-2xl border border-slate-200/70 dark:border-slate-700/80 p-4 space-y-2">
+                <div class="flex items-center justify-between text-xs font-bold">
+                    <span class="text-slate-600 dark:text-slate-300">تقدمك اليومي (بدون ضغط)</span>
+                    <span id="dailyProgressText" class="text-sage dark:text-teal-400">0 من 3 جلسات</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div id="dailyProgressBar" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <details class="bg-white/90 dark:bg-nightCard/90 rounded-2xl border border-slate-200/70 dark:border-slate-700/80 p-4">
+                <summary class="flex items-center justify-between cursor-pointer list-none font-bold text-sm text-slate-600 dark:text-slate-300 select-none">
+                    <span>سجل إنجازاتك الأخيرة</span>
+                    <span id="totalLogCount" class="text-xs px-2.5 py-0.5 rounded-full bg-ivory dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">0 جلسات</span>
+                </summary>
+                <div id="sessionsLogList" class="mt-3 space-y-2 max-h-56 overflow-y-auto">
+                    <p class="text-xs text-slate-400 text-center py-2">لا توجد جلسات مسجلة بعد. ابدأ أول جلسة لك اليوم!</p>
+                </div>
+            </details>
+        </section>
+    </main>
+
+    <footer class="w-full text-center py-4 text-xs text-slate-400 dark:text-slate-500">
+        رفيق التركيز — مصمم بلطف ليناسب دماغك • بدون لوم، فقط خطوة واحدة في كل مرة
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. STATE & STORAGE KEYS
+        // ==========================================
+        const STORAGE_KEY = 'rafiq_focus_sessions_v2';
+        const PREFS_KEY = 'rafiq_focus_prefs_v2';
+
+        const PERSONAS = {
+            calm: {
+                label: 'رفيق هادئ ولطيف 🌿',
+                stylePrompt: 'أسلوبك هادئ جداً، حنون، مطمئن، وبدون أي ضغط.',
+                orbClass: '',
+                greetings: [
+                    (t, m) => `أهلاً بك بهدوء! سنعمل معاً على «${t}» لمدة ${m} دقيقة. ابدأ بالخطوة الأولى فقط وأنا بجانبك.`,
+                    (t, m) => `خذ نفساً عميقاً، لا داعي للعجلة. ${m} دقيقة لطيفة مع «${t}» وأنا هنا أرافقك.`
+                ],
+                rescues: [
+                    (s) => `لا بأس أبداً بالتشتت، دماغنا يفعل ذلك أحياناً. تنفس بهدوء وعد بلطف إلى: «${s}».`,
+                    (s) => `أحسنت أنك انتبهت للتشتت! هذا بحد ذاته وعي جميل. لنرجع الآن خطوة صغيرة فقط نحو: «${s}».`
+                ],
+                celebrations: [
+                    (t) => `فخور جداً بهدوئك ومثابرتك! مجرد تخصيصك هذا الوقت لـ «${t}» إنجاز يستحق التقدير.`,
+                    (t) => `خطوة رائعة! عقلك يتعلم الآن أن العمل على «${t}» يمكن أن يكون هادئاً ولطيفاً.`
+                ],
+                activities: [
+                    '☕ رفيقك يحتسي مشروباً دافئاً ويعمل بجانبك...',
+                    '📝 رفيقك يدوّن ملاحظاته بهدوء في المساحة المشتركة...',
+                    '🌿 رفيقك يأخذ نفساً عميقاً ويواصل تركيزه معك...',
+                    '📖 رفيقك يتصفح أوراقه بصمت مريح بجانبك...'
+                ]
+            },
+            energetic: {
+                label: 'رفيق مشجع وحماسي ✨',
+                stylePrompt: 'أسلوبك مشجع، دافئ، حماسي باعتدال، ويحتفل بكل خطوة صغيرة.',
+                orbClass: 'orb-energetic',
+                greetings: [
+                    (t, m) => `يا بطل! كسرنا حاجز البداية! ${m} دقيقة ممتعة مع «${t}» — لننطلق بالخطوة الأولى!`,
+                    (t, m) => `انطلاقة رائعة! أنت وأنا في فريق واحد لمدة ${m} دقيقة لإنجاز «${t}». جاهز؟ ابدأ الآن!`
+                ],
+                rescues: [
+                    (s) => `عادي جداً! حتى الأبطال يتشتتون. نفضة بسيطة ونرجع بقوة لخطوة واحدة فقط: «${s}»!`,
+                    (s) => `ممتاز إنك ضغطت الزر! يلا نرجع للمسار بسرعة ونخلص فقط: «${s}». أنت قدها!`
+                ],
+                celebrations: [
+                    (t) => `إنجاز خرافي! أنت كسرت شلل البداية وتقدمت في «${t}» — استمتع بجرعة الدوبامين هذه! 🎉`,
+                    (t) => `رائع رائع! كل دقيقة قضيتها في «${t}» هي فوز حقيقي لك اليوم! 🌟`
+                ],
+                activities: [
+                    '⚡ رفيقك يعمل بحماس بجانبك الآن...',
+                    '✨ رفيقك شطب للتو خطوة صغيرة من قائمته...',
+                    '🚀 رفيقك يواصل التقدم معك بخطى ثابتة...',
+                    '💪 رفيقك هنا يشجعك بصمت وأنت تبدع...'
+                ]
+            },
+            direct: {
+                label: 'رفيق عملي ومباشر 🎯',
+                stylePrompt: 'أسلوبك عملي، مختصر، واضح، ولطيف بدون إطالة.',
+                orbClass: 'orb-direct',
+                greetings: [
+                    (t, m) => `بدأنا. الهدف الآن: «${t}» لمدة ${m} دقيقة. ركز على الخطوة رقم 1 فقط.`,
+                    (t, m) => `المؤقت يعمل (${m} دقيقة). المهمة: «${t}». ابدأ التنفيذ الآن.`
+                ],
+                rescues: [
+                    (s) => `توقف عن التفكير الجانبي. عد فوراً إلى الخطوة الحالية فقط: «${s}».`,
+                    (s) => `لا مشكلة. أغلق المشتت وركز دقيقتين فقط على: «${s}».`
+                ],
+                celebrations: [
+                    (t) => `عمل متقن. أتممت الجلسة وتقدمت عملياً في «${t}». تم تسجيل الإنجاز.`,
+                    (t) => `أداء ممتاز. التزمت بالوقت المحدد لمهمة «${t}»، وهذا ما يصنع الفرق.`
+                ],
+                activities: [
+                    '🎯 رفيقك يعمل بتركيز تام بجانبك...',
+                    '⌨️ رفيقك ينجز مهمته بصمت وانضباط...',
+                    '📋 رفيقك يتابع خطواته واحدة تلو الأخرى...',
+                    '⏱️ رفيقك يراقب الوقت بهدوء بينما تنجز...'
+                ]
+            }
+        };
+
+        const state = {
+            voiceEnabled: true,
+            darkMode: false,
+            persona: 'calm',
+            energy: 'medium',
+            dailyGoal: 3,
+            apiKey: '',
+            proxyUrl: '/api/gemini',
+            selectedDurationMins: 25,
+            task: '',
+            steps: [],
+            parkedThoughts: [],
+            chatHistory: [], // { role: 'user'|'model', text: string }
+            timerSecondsRemaining: 25 * 60,
+            totalTimerSeconds: 25 * 60,
+            timerEndTimestamp: 0,
+            timerInterval: null,
+            activityInterval: null,
+            breathInterval: null,
+            breakInterval: null,
+            isPaused: false,
+            midCheckinTriggered: false,
+            currentSound: 'none',
+            ambientVolume: 0.35,
+            sessionSaved: false,
+            zenMode: false
+        };
+
+        // ==========================================
+        // 2. SAFE LOCALSTORAGE HELPERS
+        // ==========================================
+        function safeGetItem(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function safeSetItem(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {}
+        }
+
+        function loadPrefs() {
+            const prefs = safeGetItem(PREFS_KEY, {});
+            if (typeof prefs.voiceEnabled === 'boolean') state.voiceEnabled = prefs.voiceEnabled;
+            if (typeof prefs.darkMode === 'boolean') state.darkMode = prefs.darkMode;
+            if (prefs.persona && PERSONAS[prefs.persona]) state.persona = prefs.persona;
+            if (prefs.dailyGoal >= 1 && prefs.dailyGoal <= 8) state.dailyGoal = prefs.dailyGoal;
+            if (typeof prefs.apiKey === 'string') state.apiKey = prefs.apiKey;
+            if (typeof prefs.proxyUrl === 'string') state.proxyUrl = prefs.proxyUrl;
+        }
+
+        function savePrefs() {
+            safeSetItem(PREFS_KEY, {
+                voiceEnabled: state.voiceEnabled,
+                darkMode: state.darkMode,
+                persona: state.persona,
+                dailyGoal: state.dailyGoal,
+                apiKey: state.apiKey,
+                proxyUrl: state.proxyUrl
+            });
+        }
+
+        function hasLiveAIConfig() {
+            return (state.apiKey && state.apiKey.trim().length >= 10)
+                || (state.proxyUrl && state.proxyUrl.trim().length > 0);
+        }
+
+        function updateLiveAiStatusUI() {
+            const connected = hasLiveAIConfig();
+            const btn = document.getElementById('liveAiStatusBtn');
+            const dot = document.getElementById('liveAiDot');
+            const label = document.getElementById('liveAiLabel');
+            const badge = document.getElementById('modalAiStatusBadge');
+
+            if (connected) {
+                btn.className = 'flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-sage-light/80 dark:bg-teal-900/60 border border-sage/30 text-sage-dark dark:text-teal-200 hover:opacity-90 transition cursor-pointer';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+                label.textContent = 'ذكاء حي متصل';
+                badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-200';
+                badge.textContent = 'متصل بالذكاء الحي 🟢';
+            } else {
+                btn.className = 'flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amberWarm-soft dark:bg-amber-950/50 border border-amberWarm/30 text-amberWarm dark:text-amber-300 hover:opacity-90 transition cursor-pointer';
+                dot.className = 'w-2 h-2 rounded-full bg-amberWarm';
+                label.textContent = 'فعّل الذكاء الحي ✨';
+                badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amberWarm-soft text-amberWarm';
+                badge.textContent = 'وضع محلي';
+            }
+        }
+
+        // ==========================================
+        // 3. LIVE GEMINI AI + SMART LOCAL ENGINE
+        // ==========================================
+        function setOrbThinking(thinking) {
+            const orb = document.getElementById('aiOrbWrapper');
+            if (!orb) return;
+            orb.classList.toggle('orb-thinking', thinking);
+        }
+
+        async function callLiveGemini({ prompt, history = null, systemInstruction, isJson = false }) {
+            const useProxy = state.proxyUrl && state.proxyUrl.trim().length > 0;
+            const useKey = state.apiKey && state.apiKey.trim().length >= 10;
+            if (!useProxy && !useKey) return null;
+
+            const contents = history
+                ? history.map(m => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: m.text }] }))
+                : [{ role: 'user', parts: [{ text: prompt }] }];
+
+            const payload = {
+                contents,
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            if (isJson) {
+                payload.generationConfig = {
+                    responseMimeType: 'application/json',
+                    responseSchema: {
+                        type: 'OBJECT',
+                        properties: { steps: { type: 'ARRAY', items: { type: 'STRING' } } },
+                        required: ['steps']
+                    }
+                };
+            }
+
+            // Try proxy first if configured
+            if (useProxy) {
+                try {
+                    const res = await fetch(state.proxyUrl.trim(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        const text = data?.text || data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (text) return isJson ? JSON.parse(text) : text.trim();
+                    }
+                } catch (e) {
+                    if (!useKey) return null;
+                }
+            }
+
+            // Direct Gemini REST API (tries gemini-2.5-flash then gemini-2.0-flash)
+            if (useKey) {
+                const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+                for (const model of models) {
+                    try {
+                        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.apiKey.trim())}`;
+                        const res = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (text) return isJson ? JSON.parse(text) : text.trim();
+                    } catch (e) {
+                        continue;
+                    }
+                }
+            }
+            return null;
+        }
+
+        function generateSmartLocalSteps(taskText, energyLevel) {
+            const t = taskText.trim();
+            const isLow = energyLevel === 'low';
+
+            if (/تقرير|مقال|كتابة|بحث|تلخيص|عرض|ملف|ورد|مستند/i.test(t)) {
+                return [
+                    isLow ? `خطوة دقيقتين: افتح المستند فقط واكتب العنوان «${t}»` : `افتح المستند واكتب العنوان و3 نقاط سريعة لـ «${t}»`,
+                    'اكتب مسودة أولية غير مثالية لأول فقرة فقط (بدون تعديل)',
+                    'أضف فكرة أو فقرة ثانية واستمر بالكتابة المتواصلة',
+                    'اقرأ ما كتبته سريعاً واحفظ الملف بفخر'
+                ];
+            }
+            if (/مذاكر|دراس|امتحان|اختبار|فصل|محاضر|مراجع|واجب/i.test(t)) {
+                return [
+                    `خطوة دقيقتين: افتح الكتاب أو الملخص على الصفحة الأولى فقط لـ «${t}»`,
+                    'اقرأ العناوين الرئيسية فقط لتكوين صورة سريعة بدون ضغط',
+                    'ذاكر فقرة واحدة ولخصها بجملة واحدة بصوتك أو كتابةً',
+                    'حل سؤالاً واحداً أو راجع ما فهمته لتثبيت المعلومة'
+                ];
+            }
+            if (/ترتيب|تنظيف|غرف|مكتب|بيت|مطبخ|ملابس|غسيل/i.test(t)) {
+                return [
+                    `خطوة دقيقتين: التقط 3 أشياء فقط في غير مكانها ضمن «${t}»`,
+                    'اجمع أي أوراق أو نفايات واضحة في كيس واحد',
+                    'رتّب سطحاً واحداً صغيراً فقط (مثلاً زاوية المكتب)',
+                    'ألقِ نظرة على المساحة النظيفة واستمتع بالفرق'
+                ];
+            }
+            if (/إيميل|بريد|رسائل|رسالة|رد|واتس|اتصال|تواصل/i.test(t)) {
+                return [
+                    'خطوة دقيقتين: افتح صندوق الوارد واختر أسهل رسالة واحدة فقط',
+                    'اكتب رداً قصيراً ومباشراً في سطرين واضغط إرسال',
+                    'انتقل للرسالة الثانية الأهم وكرر نفس الأسلوب السريع',
+                    'أغلق التطبيق فوراً بعد إنجاز رسالتين أو ثلاث'
+                ];
+            }
+            if (/كود|برمج|موقع|تطبيق|تصميم|مشروع|خوارزم/i.test(t)) {
+                return [
+                    `خطوة دقيقتين: افتح بيئة العمل والملف المطلوب لـ «${t}» فقط`,
+                    'حدّد أصغر ميزة أو خطأ واحد فقط لتعمل عليه الآن',
+                    'نفّذ تعديلاً بسيطاً وجرّب تشغيله مباشرة لرؤية النتيجة',
+                    'احفظ التقدم وسجّل في سطر واحد ما ستكمله لاحقاً'
+                ];
+            }
+
+            return [
+                `خطوة دقيقتين: جهّز المكان أو افتح الأداة اللازمة لـ «${t}» فقط`,
+                isLow ? 'قم بأصغر حركة ممكنة لمدة 3 دقائق بدون أي تفكير بالكمال' : 'ابدأ بأسهل جزء في المهمة وأنجز منه 10% فقط',
+                'استمر بهدوء على نفس الوتيرة واطرد فكرة المثالية',
+                'توقف عند نقطة واضحة واحفظ ما أنجزته لتشعر بالرضا'
+            ];
+        }
+
+        function generateLocalChatReply(userText, currentStep) {
+            if (/ملل|تعب|نعس|مرهق|ثقل|صعب/i.test(userText)) {
+                return `أتفهم تماماً هذا الشعور، ولا ضغط عليك أبداً. دعنا نعمل دقيقة واحدة فقط على «${currentStep}»، وبعدها لك كامل الحرية!`;
+            }
+            if (/شجع|تحفيز|دفعة|قوة/i.test(userText)) {
+                return `أنت تقوم بعمل رائع لمجرد أنك هنا الآن! خطوة صغيرة واحدة في «${currentStep}» تكفي تماماً الآن.`;
+            }
+            if (/علقت|فكرة|كيف|مش عارف|ما أعرف/i.test(userText)) {
+                return `عندما تعلق، اسأل نفسك: ما هي أسخف وأصغر حركة أستطيع فعلها في «${currentStep}» خلال 30 ثانية فقط؟ ابدأ بها!`;
+            }
+            if (/أنجزت|خلصت|سويت|انتهيت/i.test(userText)) {
+                return `يا سلام عليك! 🎉 شطب هذه الخطوة الآن واستمتع بشعور الإنجاز. أنا فخور بتقدمك!`;
+            }
+            return `أنا معك وأسمعك! خذ نفساً خفيفاً ووجّه تركيزك الآن فقط نحو: «${currentStep}». (لتفعيل محادثة ذكاء اصطناعي حيّة كاملة، أضف مفتاح Gemini من ⚙️).`;
+        }
+
+        // ==========================================
+        // 4. WEB SPEECH API (ARABIC TTS & STT)
+        // ==========================================
+        let arabicVoice = null;
+
+        function loadArabicVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            arabicVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar-sa'))
+                       || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('ar'))
+                       || null;
+        }
+
+        if ('speechSynthesis' in window) {
+            loadArabicVoice();
+            window.speechSynthesis.onvoiceschanged = loadArabicVoice;
+        }
+
+        function speakArabic(text) {
+            if (!state.voiceEnabled || !('speechSynthesis' in window) || !text) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'ar-SA';
+                if (arabicVoice) utterance.voice = arabicVoice;
+                utterance.rate = state.persona === 'energetic' ? 1.03 : 0.96;
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {}
+        }
+
+        function updateVoiceUI() {
+            const icon = document.getElementById('voiceIcon');
+            const label = document.getElementById('voiceLabel');
+            const btn = document.getElementById('voiceToggleBtn');
+            if (state.voiceEnabled) {
+                icon.textContent = '🔊';
+                label.textContent = 'الصوت: مفعل';
+                btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sage-soft dark:bg-teal-950/60 border border-sage/20 dark:border-teal-700/50 text-sage-dark dark:text-teal-200 text-xs font-bold hover:bg-sage-light/60 transition cursor-pointer';
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'الصوت: متوقف';
+                btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 text-xs font-bold transition cursor-pointer';
+            }
+        }
+
+        function startSpeechRecognition(onResultCallback, iconEl) {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                showToast('المتصفح لا يدعم الإدخال الصوتي، يمكنك الكتابة مباشرة.');
+                return;
+            }
+            const recognition = new SpeechRec();
+            recognition.lang = 'ar-SA';
+            recognition.interimResults = false;
+            iconEl.textContent = '🔴';
+            showToast('تحدث الآن، أنا أستمع لك...');
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                iconEl.textContent = '🎙️';
+                onResultCallback(transcript);
+            };
+            recognition.onerror = () => {
+                iconEl.textContent = '🎙️';
+                showToast('تعذر التقاط الصوت، حاول مرة أخرى أو اكتب.');
+            };
+            recognition.onend = () => { iconEl.textContent = '🎙️'; };
+
+            try { recognition.start(); } catch (e) { iconEl.textContent = '🎙️'; }
+        }
+
+        // ==========================================
+        // 5. WEB AUDIO API (AMBIENT SYNTH + CHIMES)
+        // ==========================================
+        let audioCtx = null;
+        let ambientNodes = [];
+        let ambientGain = null;
+
+        function initAudioContext() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return null;
+            if (!audioCtx) audioCtx = new AudioContextClass();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playChime() {
+            const ctx = initAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.16, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.45);
+        }
+
+        function playCompletionChord() {
+            const ctx = initAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                const start = now + idx * 0.1;
+                osc.frequency.setValueAtTime(freq, start);
+                gain.gain.setValueAtTime(0.001, start);
+                gain.gain.exponentialRampToValueAtTime(0.11, start + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.001, start + 1.1);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(start);
+                osc.stop(start + 1.15);
+            });
+        }
+
+        function stopAmbientSound() {
+            ambientNodes.forEach(node => {
+                try { if (node.stop) node.stop(); } catch (e) {}
+                try { node.disconnect(); } catch (e) {}
+            });
+            ambientNodes = [];
+            ambientGain = null;
+        }
+
+        function setAmbientSound(type) {
+            state.currentSound = type;
+
+            document.querySelectorAll('.sound-btn').forEach(b => {
+                const isSelected = b.dataset.sound === type;
+                b.className = isSelected
+                    ? 'sound-btn px-2.5 py-2 rounded-xl border-2 border-sage bg-sage-soft dark:bg-teal-950/60 text-xs font-bold text-sage-dark dark:text-teal-200 transition cursor-pointer'
+                    : 'sound-btn px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-sage transition cursor-pointer';
+            });
+
+            const labels = { brown: 'ضوضاء بنية', rain: 'مطر هادئ', pink: 'هواء / مكتبة', warm: 'موقد دافئ', hum: 'همهمة تركيز', none: 'صمت' };
+            document.getElementById('activeSoundLabel').textContent = labels[type] || 'صمت';
+
+            stopAmbientSound();
+            if (type === 'none') return;
+
+            const ctx = initAudioContext();
+            if (!ctx) return;
+
+            ambientGain = ctx.createGain();
+            ambientGain.gain.value = state.ambientVolume * (type === 'hum' ? 0.25 : 0.65);
+            ambientGain.connect(ctx.destination);
+            ambientNodes.push(ambientGain);
+
+            if (type === 'hum') {
+                const osc1 = ctx.createOscillator();
+                const osc2 = ctx.createOscillator();
+                osc1.type = 'sine';
+                osc2.type = 'sine';
+                osc1.frequency.value = 120;
+                osc2.frequency.value = 160;
+                osc1.connect(ambientGain);
+                osc2.connect(ambientGain);
+                osc1.start();
+                osc2.start();
+                ambientNodes.push(osc1, osc2);
+                return;
+            }
+
+            const bufferSize = ctx.sampleRate * 4;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+
+            if (type === 'brown' || type === 'warm') {
+                let lastOut = 0.0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    data[i] = (lastOut + (0.02 * white)) / 1.02;
+                    lastOut = data[i];
+                    data[i] *= 3.1;
+                    if (type === 'warm' && Math.random() < 0.0008) {
+                        data[i] += (Math.random() - 0.5) * 0.45;
+                    }
+                }
+            } else {
+                let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+                for (let i = 0; i < bufferSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    b0 = 0.99886 * b0 + white * 0.0555179;
+                    b1 = 0.99332 * b1 + white * 0.0750759;
+                    b2 = 0.96900 * b2 + white * 0.1538520;
+                    b3 = 0.86650 * b3 + white * 0.3104856;
+                    b4 = 0.55000 * b4 + white * 0.5329522;
+                    b5 = -0.7616 * b5 - white * 0.0168980;
+                    data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.06;
+                    b6 = white * 0.115926;
+                }
+            }
+
+            const src = ctx.createBufferSource();
+            src.buffer = buffer;
+            src.loop = true;
+
+            const filter = ctx.createBiquadFilter();
+            if (type === 'rain') {
+                filter.type = 'bandpass';
+                filter.frequency.value = 950;
+                filter.Q.value = 0.6;
+            } else if (type === 'brown') {
+                filter.type = 'lowpass';
+                filter.frequency.value = 360;
+            } else if (type === 'warm') {
+                filter.type = 'lowpass';
+                filter.frequency.value = 520;
+            } else {
+                filter.type = 'lowpass';
+                filter.frequency.value = 1200;
+            }
+
+            src.connect(filter);
+            filter.connect(ambientGain);
+            src.start();
+            ambientNodes.push(src, filter);
+        }
+
+        function updateAmbientVolume(val) {
+            state.ambientVolume = parseFloat(val);
+            if (ambientGain && audioCtx) {
+                const factor = state.currentSound === 'hum' ? 0.25 : 0.65;
+                ambientGain.gain.setTargetAtTime(state.ambientVolume * factor, audioCtx.currentTime, 0.05);
+            }
+        }
+
+        // ==========================================
+        // 6. STAGE 1: SETUP & BREAKDOWN
+        // ==========================================
+        function selectEnergy(level) {
+            state.energy = level;
+            document.querySelectorAll('.energy-pill').forEach(p => {
+                const active = p.dataset.energy === level;
+                p.className = active
+                    ? 'energy-pill py-2 px-2.5 rounded-2xl border-2 border-sage bg-sage-soft dark:bg-teal-950/60 text-sage-dark dark:text-teal-200 font-bold text-xs sm:text-sm transition cursor-pointer'
+                    : 'energy-pill py-2 px-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm hover:border-sage/50 transition cursor-pointer';
+            });
+
+            if (level === 'low') {
+                selectDuration(2);
+                showToast('طاقة منخفضة؟ ممتاز، سنبدأ بقاعدة الدقيقتين فقط بدون ضغط 🌿');
+            } else if (level === 'medium') {
+                selectDuration(25);
+            } else if (level === 'high') {
+                selectDuration(50);
+            }
+        }
+
+        function selectDuration(mins) {
+            state.selectedDurationMins = mins;
+            document.querySelectorAll('.duration-pill').forEach(p => {
+                const active = Number(p.dataset.mins) === mins;
+                p.className = active
+                    ? 'duration-pill px-3 py-2.5 rounded-2xl border-2 border-sage bg-sage-soft dark:bg-teal-950/60 text-sage-dark dark:text-teal-200 font-bold text-sm transition cursor-pointer'
+                    : 'duration-pill px-3 py-2.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-sage/50 transition cursor-pointer';
+            });
+        }
+
+        async function handleAIBreakdown() {
+            const taskVal = document.getElementById('taskInput').value.trim();
+            if (!taskVal) {
+                showToast('اكتب المهمة أولاً أو اختر قالباً سريعاً ليقوم رفيقك بتفكيكها.');
+                document.getElementById('taskInput').focus();
+                return;
+            }
+
+            const btn = document.getElementById('breakdownBtn');
+            const spinner = document.getElementById('breakdownSpinner');
+            btn.disabled = true;
+            spinner.classList.remove('hidden');
+
+            let stepsArray = null;
+            if (hasLiveAIConfig()) {
+                const sysPrompt = `أنت مدرب لطيف متخصص في ADHD. فكّك المهمة إلى 4 خطوات مجهرية عملية وسهلة جداً بالعربية. الخطوة الأولى يجب أن تكون خطوة تجهيز دقيقتين فقط لكسر شلل البداية. مستوى طاقة المستخدم: ${state.energy}. أرجع JSON فقط.`;
+                const result = await callLiveGemini({
+                    prompt: `فكّك هذه المهمة إلى 4 خطوات مجهرية مخصصة: "${taskVal}"`,
+                    systemInstruction: sysPrompt,
+                    isJson: true
+                });
+                if (result && Array.isArray(result.steps) && result.steps.length > 0) {
+                    stepsArray = result.steps.slice(0, 5);
+                }
+            }
+
+            if (!stepsArray) {
+                stepsArray = generateSmartLocalSteps(taskVal, state.energy);
+            }
+
+            state.steps = stepsArray.map(s => ({ text: s, done: false }));
+            btn.disabled = false;
+            spinner.classList.add('hidden');
+            renderStage1Steps();
+            showToast(hasLiveAIConfig() ? 'فكّك رفيقك الحي المهمة خصيصاً لك ✨' : 'تم تفكيك المهمة إلى خطوات مجهرية سهلة البدء ✨');
+        }
+
+        function renderStage1Steps() {
+            const list = document.getElementById('stage1StepsList');
+            const hint = document.getElementById('emptyStepsHint');
+            list.innerHTML = '';
+
+            if (state.steps.length === 0) {
+                hint.classList.remove('hidden');
+                return;
+            }
+            hint.classList.add('hidden');
+
+            state.steps.forEach((step, index) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-center gap-2 bg-white dark:bg-slate-800 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-700';
+
+                const badge = document.createElement('span');
+                badge.className = 'w-5 h-5 rounded-full bg-sage-soft dark:bg-teal-900 text-sage dark:text-teal-200 text-xs font-bold flex items-center justify-center shrink-0';
+                badge.textContent = String(index + 1);
+
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.value = step.text;
+                input.className = 'flex-1 text-sm text-slateDeep dark:text-white bg-transparent outline-none';
+                input.addEventListener('change', () => {
+                    state.steps[index].text = input.value.trim() || 'خطوة بسيطة';
+                });
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'text-slate-400 hover:text-red-500 text-xs px-1 cursor-pointer';
+                delBtn.title = 'حذف';
+                delBtn.textContent = '✕';
+                delBtn.addEventListener('click', () => {
+                    state.steps.splice(index, 1);
+                    renderStage1Steps();
+                });
+
+                li.appendChild(badge);
+                li.appendChild(input);
+                li.appendChild(delBtn);
+                list.appendChild(li);
+            });
+        }
+
+        // ==========================================
+        // 7. STAGE 2: ACTIVE FOCUS & LIVE AI CHAT
+        // ==========================================
+        async function startSession() {
+            initAudioContext();
+
+            const taskVal = document.getElementById('taskInput').value.trim();
+            state.task = taskVal || 'جلسة تركيز هادئة';
+
+            if (state.steps.length === 0) {
+                state.steps = generateSmartLocalSteps(state.task, state.energy).map(s => ({ text: s, done: false }));
+            }
+
+            state.totalTimerSeconds = state.selectedDurationMins * 60;
+            state.timerSecondsRemaining = state.totalTimerSeconds;
+            state.timerEndTimestamp = Date.now() + state.totalTimerSeconds * 1000;
+            state.isPaused = false;
+            state.midCheckinTriggered = false;
+            state.sessionSaved = false;
+            state.parkedThoughts = [];
+            state.chatHistory = [];
+
+            document.getElementById('activeTaskTitle').textContent = state.task;
+            document.getElementById('gentleCheckinCard').classList.add('hidden');
+            document.getElementById('rescueCard').classList.add('hidden');
+            document.getElementById('liveChatFeed').classList.add('hidden');
+            document.getElementById('pauseResumeBtn').textContent = 'إيقاف مؤقت';
+
+            applyPersonaVisuals();
+            switchStage('stage2');
+            renderActiveSteps();
+            renderParkingList();
+            renderLiveChatFeed();
+            updateTimerUI();
+
+            clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(tickTimer, 500);
+            startCompanionActivityLoop();
+
+            const personaObj = PERSONAS[state.persona];
+            const localGreeting = personaObj.greetings[Math.floor(Math.random() * personaObj.greetings.length)](state.task, state.selectedDurationMins);
+            document.getElementById('aiLiveMessage').textContent = localGreeting;
+
+            let finalGreeting = localGreeting;
+            if (hasLiveAIConfig()) {
+                setOrbThinking(true);
+                const aiGreeting = await callLiveGemini({
+                    prompt: `المستخدم يبدأ الآن جلسة تركيز مدتها ${state.selectedDurationMins} دقيقة للعمل على: "${state.task}". الخطوة الأولى هي: "${state.steps[0]?.text || state.task}". اكتب جملة ترحيب واحدة قصيرة جداً بالعربية.`,
+                    systemInstruction: `أنت رفيق عمل حي (Body Double) لشخص لديه ADHD. ${personaObj.stylePrompt} جملة واحدة قصيرة فقط.`
+                });
+                setOrbThinking(false);
+                if (aiGreeting) finalGreeting = aiGreeting;
+            }
+
+            document.getElementById('aiLiveMessage').textContent = finalGreeting;
+            state.chatHistory.push({ role: 'model', text: finalGreeting });
+            renderLiveChatFeed();
+            speakArabic(finalGreeting);
+        }
+
+        async function sendLiveChatMessage(textOverride = null) {
+            const input = document.getElementById('liveChatInput');
+            const userMsg = (textOverride !== null ? textOverride : input.value).trim();
+            if (!userMsg) return;
+            if (textOverride === null) input.value = '';
+
+            // Auto-expand chat feed so user sees the conversation
+            const feed = document.getElementById('liveChatFeed');
+            feed.classList.remove('hidden');
+
+            state.chatHistory.push({ role: 'user', text: userMsg });
+            renderLiveChatFeed();
+
+            const sendBtn = document.getElementById('liveChatSendBtn');
+            sendBtn.disabled = true;
+            setOrbThinking(true);
+            document.getElementById('aiLiveMessage').textContent = 'رفيقك يستمع لك ويفكر... ✨';
+
+            const currentStep = state.steps.find(s => !s.done)?.text || state.task;
+            const personaObj = PERSONAS[state.persona];
+            let reply = null;
+
+            if (hasLiveAIConfig()) {
+                const sysPrompt = `أنت رفيق تركيز حي (Body Double) تعمل بجانب مستخدم لديه ADHD الآن.
+المهمة الحالية: "${state.task}".
+الخطوة المجهرية الحالية: "${currentStep}".
+الوقت المتبقي: ${Math.ceil(state.timerSecondsRemaining / 60)} دقيقة.
+مستوى الطاقة: ${state.energy}.
+${personaObj.stylePrompt}
+أجب باللغة العربية في جملتين قصيرتين كحد أقصى بدون أي لوم، وبخطوة عملية لطيفة تعيد التركيز فوراً.`;
+
+                reply = await callLiveGemini({
+                    history: state.chatHistory.slice(-10),
+                    systemInstruction: sysPrompt
+                });
+            }
+
+            if (!reply) {
+                reply = generateLocalChatReply(userMsg, currentStep);
+            }
+
+            setOrbThinking(false);
+            sendBtn.disabled = false;
+
+            state.chatHistory.push({ role: 'model', text: reply });
+            document.getElementById('aiLiveMessage').textContent = reply;
+            renderLiveChatFeed();
+            speakArabic(reply);
+        }
+
+        function renderLiveChatFeed() {
+            const feed = document.getElementById('liveChatFeed');
+            const toggleBtn = document.getElementById('toggleChatHistoryBtn');
+            const isHidden = feed.classList.contains('hidden');
+            toggleBtn.textContent = isHidden
+                ? `إظهار المحادثة (${state.chatHistory.length})`
+                : `إخفاء المحادثة (${state.chatHistory.length})`;
+
+            if (state.chatHistory.length === 0) {
+                feed.innerHTML = '<p class="text-xs text-slate-400 text-center py-1">تحدث مع رفيقك في أي لحظة وسيجيبك فوراً بدون لوم.</p>';
+                return;
+            }
+
+            feed.innerHTML = '';
+            state.chatHistory.forEach(msg => {
+                const wrap = document.createElement('div');
+                wrap.className = msg.role === 'user' ? 'flex justify-start' : 'flex justify-end';
+                const bubble = document.createElement('div');
+                bubble.className = msg.role === 'user'
+                    ? 'max-w-[85%] px-3 py-2 rounded-2xl rounded-tr-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs text-slateDeep dark:text-slate-100 leading-relaxed'
+                    : 'max-w-[85%] px-3 py-2 rounded-2xl rounded-tl-xs bg-sage-soft dark:bg-teal-950/70 border border-sage/20 text-xs font-medium text-sage-dark dark:text-teal-100 leading-relaxed';
+                bubble.textContent = msg.text;
+                wrap.appendChild(bubble);
+                feed.appendChild(wrap);
+            });
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function startCompanionActivityLoop() {
+            clearInterval(state.activityInterval);
+            const activities = PERSONAS[state.persona].activities;
+            let idx = 0;
+            document.getElementById('companionActivityText').textContent = activities[0];
+            state.activityInterval = setInterval(() => {
+                if (state.isPaused) return;
+                idx = (idx + 1) % activities.length;
+                document.getElementById('companionActivityText').textContent = activities[idx];
+            }, 22000);
+        }
+
+        // Accurate timestamp-based timer (stays accurate even when tab is backgrounded)
+        function tickTimer() {
+            if (state.isPaused) return;
+            const remaining = Math.ceil((state.timerEndTimestamp - Date.now()) / 1000);
+            state.timerSecondsRemaining = Math.max(0, remaining);
+            updateTimerUI();
+
+            const halfPoint = Math.floor(state.totalTimerSeconds / 2);
+            if (!state.midCheckinTriggered && state.timerSecondsRemaining <= halfPoint && halfPoint > 30) {
+                state.midCheckinTriggered = true;
+                showGentleCheckin();
+            }
+
+            if (state.timerSecondsRemaining <= 0) {
+                clearInterval(state.timerInterval);
+                finishSession();
+            }
+        }
+
+        function updateTimerUI() {
+            const mins = Math.floor(Math.max(0, state.timerSecondsRemaining) / 60);
+            const secs = Math.max(0, state.timerSecondsRemaining) % 60;
+            document.getElementById('timerDisplay').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            const circumference = 2 * Math.PI * 80;
+            const progress = state.totalTimerSeconds > 0
+                ? state.timerSecondsRemaining / state.totalTimerSeconds
+                : 0;
+            document.getElementById('timerProgressCircle').style.strokeDashoffset = circumference * (1 - progress);
+        }
+
+        function togglePauseTimer() {
+            state.isPaused = !state.isPaused;
+            const btn = document.getElementById('pauseResumeBtn');
+            const status = document.getElementById('companionStatusText');
+            if (state.isPaused) {
+                btn.textContent = 'استئناف';
+                status.textContent = 'الجلسة متوقفة مؤقتاً — خذ راحتك';
+            } else {
+                state.timerEndTimestamp = Date.now() + state.timerSecondsRemaining * 1000;
+                btn.textContent = 'إيقاف مؤقت';
+                status.textContent = 'رفيقك يعمل بجانبك بهدوء...';
+            }
+        }
+
+        function addFiveMinutes() {
+            state.timerSecondsRemaining += 5 * 60;
+            state.totalTimerSeconds += 5 * 60;
+            state.timerEndTimestamp = Date.now() + state.timerSecondsRemaining * 1000;
+            state.selectedDurationMins += 5;
+            updateTimerUI();
+            playChime();
+            showToast('أضفنا 5 دقائق إضافية لموجة تركيزك ✨');
+        }
+
+        function renderActiveSteps() {
+            const list = document.getElementById('activeStepsList');
+            list.innerHTML = '';
+            let doneCount = 0;
+
+            state.steps.forEach((step, idx) => {
+                if (step.done) doneCount++;
+                const li = document.createElement('li');
+                li.className = `flex items-center gap-3 p-2.5 rounded-xl border transition cursor-pointer ${
+                    step.done
+                        ? 'bg-sage-soft/70 dark:bg-teal-950/40 border-sage/20'
+                        : 'bg-ivory dark:bg-slate-800/70 border-slate-200/70 dark:border-slate-700 hover:border-sage/40'
+                }`;
+                li.addEventListener('click', () => {
+                    state.steps[idx].done = !state.steps[idx].done;
+                    if (state.steps[idx].done) playChime();
+                    renderActiveSteps();
+                });
+
+                const checkBox = document.createElement('div');
+                checkBox.className = `w-5 h-5 rounded-md flex items-center justify-center shrink-0 border-2 transition ${
+                    step.done ? 'bg-sage border-sage text-white sparkle-pop' : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
+                }`;
+                if (step.done) checkBox.innerHTML = '<span class="text-xs">✓</span>';
+
+                const label = document.createElement('span');
+                label.className = `text-sm flex-1 ${step.done ? 'line-through text-slate-400' : 'text-slateDeep dark:text-slate-100 font-medium'}`;
+                label.textContent = step.text;
+
+                li.appendChild(checkBox);
+                li.appendChild(label);
+                if (step.done) {
+                    const spark = document.createElement('span');
+                    spark.className = 'text-xs sparkle-pop';
+                    spark.textContent = '✨';
+                    li.appendChild(spark);
+                }
+                list.appendChild(li);
+            });
+
+            document.getElementById('stepsProgressBadge').textContent = `${doneCount} / ${state.steps.length}`;
+
+            const nextStep = state.steps.find(s => !s.done);
+            const spotlightText = document.getElementById('currentStepSpotlight');
+            const spotlightBtn = document.getElementById('completeSpotlightStepBtn');
+            if (nextStep) {
+                spotlightText.textContent = nextStep.text;
+                spotlightBtn.classList.remove('hidden');
+            } else {
+                spotlightText.textContent = 'أنجزت كل الخطوات! استمتع بباقي وقتك أو أنهِ الجلسة بفخر 🌟';
+                spotlightBtn.classList.add('hidden');
+            }
+        }
+
+        function addParkedThought() {
+            const input = document.getElementById('parkingInput');
+            const val = input.value.trim();
+            if (!val) return;
+            state.parkedThoughts.push(val);
+            input.value = '';
+            renderParkingList();
+            showToast('تم ركن الفكرة بأمان، يمكنك العودة لتركيزك الآن 💡');
+        }
+
+        function renderParkingList() {
+            const list = document.getElementById('parkingList');
+            document.getElementById('parkingCount').textContent = String(state.parkedThoughts.length);
+            list.innerHTML = '';
+            state.parkedThoughts.forEach((thought, i) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-ivory dark:bg-slate-800 text-xs text-slate-600 dark:text-slate-300';
+                const span = document.createElement('span');
+                span.className = 'truncate';
+                span.textContent = `• ${thought}`;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'text-slate-400 hover:text-red-500 text-[11px] cursor-pointer';
+                btn.textContent = '✕';
+                btn.addEventListener('click', () => {
+                    state.parkedThoughts.splice(i, 1);
+                    renderParkingList();
+                });
+                li.appendChild(span);
+                li.appendChild(btn);
+                list.appendChild(li);
+            });
+        }
+
+        // ==========================================
+        // 8. GENTLE DISTRACTION RESCUE & BREATHING
+        // ==========================================
+        function showGentleCheckin() {
+            document.getElementById('gentleCheckinCard').classList.remove('hidden');
+            playChime();
+            const msg = 'كيف الوضع في منتصف الجلسة؟ هل ما زلت على المسار؟';
+            document.getElementById('checkinPromptText').textContent = msg;
+            speakArabic(msg);
+        }
+
+        async function openDistractionRescue() {
+            document.getElementById('gentleCheckinCard').classList.add('hidden');
+            const card = document.getElementById('rescueCard');
+            card.classList.remove('hidden');
+            document.getElementById('breathingBox').classList.add('hidden');
+            clearInterval(state.breathInterval);
+
+            const currentStep = state.steps.find(s => !s.done)?.text || state.task;
+            const personaObj = PERSONAS[state.persona];
+            const localRescue = personaObj.rescues[Math.floor(Math.random() * personaObj.rescues.length)](currentStep);
+
+            document.getElementById('rescueMessageText').textContent = localRescue;
+            document.getElementById('aiLiveMessage').textContent = localRescue;
+
+            let finalMsg = localRescue;
+            if (hasLiveAIConfig()) {
+                setOrbThinking(true);
+                const aiMsg = await callLiveGemini({
+                    prompt: `المستخدم تشتت أثناء عمله على "${state.task}" والخطوة الحالية "${currentStep}". أعطه جملة واحدة لطيفة بدون أي لوم تعيده للتركيز فوراً.`,
+                    systemInstruction: `أنت رفيق عمل متفهم لـ ADHD. ${personaObj.stylePrompt} جملة واحدة بالعربية فقط.`
+                });
+                setOrbThinking(false);
+                if (aiMsg) finalMsg = aiMsg;
+            }
+            document.getElementById('rescueMessageText').textContent = finalMsg;
+            document.getElementById('aiLiveMessage').textContent = finalMsg;
+            speakArabic(finalMsg);
+        }
+
+        function startBreathingReset() {
+            const box = document.getElementById('breathingBox');
+            const circle = document.getElementById('breathVisual');
+            const label = document.getElementById('breathCountdown');
+            box.classList.remove('hidden');
+            clearInterval(state.breathInterval);
+
+            const phases = [
+                { text: 'شهيق', sub: 'تنفس ببطء لمدة 4 ثوانٍ...', scale: 'scale(1.25)', secs: 4 },
+                { text: 'احبس', sub: 'حافظ على الهدوء...', scale: 'scale(1.25)', secs: 3 },
+                { text: 'زفير', sub: 'أخرج التوتر ببطء...', scale: 'scale(0.88)', secs: 5 },
+                { text: 'جاهز ✨', sub: 'عقل هادئ وخطوة واحدة فقط الآن.', scale: 'scale(1)', secs: 3 }
+            ];
+
+            let phaseIdx = 0;
+            let phaseElapsed = 0;
+
+            function applyPhase() {
+                const p = phases[phaseIdx];
+                circle.textContent = p.text;
+                circle.style.transform = p.scale;
+                label.textContent = p.sub;
+            }
+            applyPhase();
+
+            state.breathInterval = setInterval(() => {
+                phaseElapsed++;
+                if (phaseElapsed >= phases[phaseIdx].secs) {
+                    phaseIdx++;
+                    phaseElapsed = 0;
+                    if (phaseIdx >= phases.length) {
+                        clearInterval(state.breathInterval);
+                        playChime();
+                        return;
+                    }
+                    applyPhase();
+                }
+            }, 1000);
+        }
+
+        async function shrinkCurrentStep() {
+            const idx = state.steps.findIndex(s => !s.done);
+            if (idx === -1) {
+                showToast('لقد أنجزت كل الخطوات بالفعل! 🌟');
+                return;
+            }
+            const original = state.steps[idx].text;
+            let tinyStep = `خطوة دقيقة واحدة فقط: ابدأ بأول 10 ثوانٍ من «${original.replace(/^خطوة.*?:\s*/, '')}»`;
+
+            if (hasLiveAIConfig()) {
+                setOrbThinking(true);
+                const aiTiny = await callLiveGemini({
+                    prompt: `المستخدم عالق في هذه الخطوة: "${original}". اقترح خطوة مجهرية أصغر بكثير تستغرق 30 ثانية فقط للبدء فيها، في جملة واحدة قصيرة بالعربية.`,
+                    systemInstruction: 'أنت مدرب ADHD عملي جداً. أرجع جملة الخطوة المصغرة فقط بدون مقدمات.'
+                });
+                setOrbThinking(false);
+                if (aiTiny) tinyStep = aiTiny;
+            }
+
+            state.steps.splice(idx, 0, { text: tinyStep, done: false });
+            renderActiveSteps();
+            playChime();
+            showToast('أضفنا خطوة أصغر جداً لتسهيل العودة فوراً 🔬');
+        }
+
+        // ==========================================
+        // 9. STAGE 3: DOPAMINE WRAP-UP & BREAK
+        // ==========================================
+        function finishSession() {
+            clearInterval(state.timerInterval);
+            clearInterval(state.activityInterval);
+            clearInterval(state.breathInterval);
+            stopAmbientSound();
+            document.body.classList.remove('zen-mode');
+            state.zenMode = false;
+
+            playCompletionChord();
+            launchConfetti();
+
+            const completedSteps = state.steps.filter(s => s.done).length;
+            document.getElementById('wrapupTaskSummary').textContent =
+                `المهمة: «${state.task}» — أنجزت ${completedSteps} من ${state.steps.length} خطوات.`;
+
+            document.getElementById('wrapupChoiceBox').classList.remove('hidden');
+            document.getElementById('aiCelebrationBox').classList.add('hidden');
+            document.getElementById('breakTimerBox').classList.add('hidden');
+            clearInterval(state.breakInterval);
+
+            const parkBox = document.getElementById('wrapupParkingBox');
+            const parkList = document.getElementById('wrapupParkingList');
+            if (state.parkedThoughts.length > 0) {
+                parkBox.classList.remove('hidden');
+                parkList.innerHTML = '';
+                state.parkedThoughts.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    parkList.appendChild(li);
+                });
+            } else {
+                parkBox.classList.add('hidden');
+            }
+
+            switchStage('stage3');
+            speakArabic('أحسنت! انتهت الجلسة. أخبرني كيف كانت؟');
+        }
+
+        async function selectWrapupStatus(statusLabel) {
+            document.getElementById('wrapupChoiceBox').classList.add('hidden');
+            const box = document.getElementById('aiCelebrationBox');
+            const textEl = document.getElementById('aiCelebrationText');
+            box.classList.remove('hidden');
+
+            const elapsedMins = Math.max(1, Math.round((state.totalTimerSeconds - Math.max(0, state.timerSecondsRemaining)) / 60));
+
+            if (!state.sessionSaved) {
+                const list = safeGetItem(STORAGE_KEY, []);
+                list.unshift({
+                    task: state.task,
+                    duration: elapsedMins,
+                    status: statusLabel,
+                    date: new Date().toISOString()
+                });
+                safeSetItem(STORAGE_KEY, list.slice(0, 40));
+                state.sessionSaved = true;
+                renderSessionsLog();
+            }
+
+            const personaObj = PERSONAS[state.persona];
+            const localCelebration = personaObj.celebrations[Math.floor(Math.random() * personaObj.celebrations.length)](state.task);
+            textEl.textContent = localCelebration;
+
+            let finalMsg = localCelebration;
+            if (hasLiveAIConfig()) {
+                const aiMsg = await callLiveGemini({
+                    prompt: `أنهى المستخدم جلسة تركيز (${elapsedMins} دقيقة) لمهمة "${state.task}" وكانت نتيجته: "${statusLabel}". اكتب رسالة احتفال دافئة وقصيرة (جملتين كحد أقصى) بالعربية.`,
+                    systemInstruction: `أنت رفيق عمل داعم لذوي ADHD. ${personaObj.stylePrompt} احتفل بأي تقدم مهما كان صغيراً بدون أي لوم.`
+                });
+                if (aiMsg) finalMsg = aiMsg;
+            }
+            textEl.textContent = finalMsg;
+            speakArabic(finalMsg);
+        }
+
+        function startFiveMinBreak() {
+            const box = document.getElementById('breakTimerBox');
+            const display = document.getElementById('breakTimerDisplay');
+            box.classList.remove('hidden');
+            clearInterval(state.breakInterval);
+
+            const endBreak = Date.now() + 5 * 60 * 1000;
+            function updateBreak() {
+                const secs = Math.max(0, Math.ceil((endBreak - Date.now()) / 1000));
+                const m = Math.floor(secs / 60);
+                const s = secs % 60;
+                display.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                if (secs <= 0) {
+                    clearInterval(state.breakInterval);
+                    playChime();
+                    showToast('انتهت الاستراحة! جاهز لجلسة جديدة متى شئت ✨');
+                    speakArabic('انتهت الاستراحة! أهلاً بعودتك متى كنت مستعداً.');
+                }
+            }
+            updateBreak();
+            showToast('استراحة 5 دقائق بدأت — دلّل دماغك قليلاً ☕');
+            state.breakInterval = setInterval(updateBreak, 500);
+        }
+
+        function resetToStage1() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            clearInterval(state.timerInterval);
+            clearInterval(state.activityInterval);
+            clearInterval(state.breathInterval);
+            clearInterval(state.breakInterval);
+            stopAmbientSound();
+            document.getElementById('taskInput').value = '';
+            state.task = '';
+            state.steps = [];
+            state.parkedThoughts = [];
+            state.chatHistory = [];
+            renderStage1Steps();
+            switchStage('stage1');
+        }
+
+        // ==========================================
+        // 10. HISTORY, STATS & VISUALS
+        // ==========================================
+        function renderSessionsLog() {
+            const list = safeGetItem(STORAGE_KEY, []);
+            const todayStr = new Date().toDateString();
+            const todaySessions = list.filter(s => new Date(s.date).toDateString() === todayStr);
+            const todayMins = todaySessions.reduce((acc, s) => acc + (Number(s.duration) || 0), 0);
+
+            document.getElementById('todayCount').textContent = String(todaySessions.length);
+            document.getElementById('todayGoalBadge').textContent = String(state.dailyGoal);
+            document.getElementById('todayMinsCount').textContent = `${todayMins} د`;
+            document.getElementById('totalLogCount').textContent = `${list.length} جلسات`;
+
+            const pct = Math.min(100, Math.round((todaySessions.length / Math.max(1, state.dailyGoal)) * 100));
+            document.getElementById('dailyProgressBar').style.width = `${pct}%`;
+            document.getElementById('dailyProgressText').textContent =
+                todaySessions.length >= state.dailyGoal
+                    ? `حققت هدف اليوم (${todaySessions.length} جلسات • ${todayMins} دقيقة) 🌟`
+                    : `${todaySessions.length} من ${state.dailyGoal} جلسات (${todayMins} دقيقة تركيز)`;
+
+            const container = document.getElementById('sessionsLogList');
+            if (list.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-400 text-center py-2">لا توجد جلسات مسجلة بعد. ابدأ أول جلسة لك اليوم!</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            list.forEach(s => {
+                const d = new Date(s.date);
+                const timeStr = d.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2 p-2.5 rounded-xl bg-ivory dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700 text-xs';
+
+                const info = document.createElement('div');
+                info.className = 'flex-1 min-w-0';
+                const title = document.createElement('p');
+                title.className = 'font-bold text-slateDeep dark:text-white truncate';
+                title.textContent = s.task;
+                const meta = document.createElement('p');
+                meta.className = 'text-slate-400 mt-0.5';
+                meta.textContent = `${s.duration} دقيقة • ${timeStr}`;
+                info.appendChild(title);
+                info.appendChild(meta);
+
+                const badge = document.createElement('span');
+                badge.className = 'shrink-0 px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-medium text-slate-700 dark:text-slate-200';
+                badge.textContent = s.status;
+
+                row.appendChild(info);
+                row.appendChild(badge);
+                container.appendChild(row);
+            });
+        }
+
+        function applyTheme() {
+            document.documentElement.classList.toggle('dark', state.darkMode);
+            document.getElementById('themeIcon').textContent = state.darkMode ? '☀️' : '🌙';
+        }
+
+        function applyPersonaVisuals() {
+            const p = PERSONAS[state.persona];
+            document.getElementById('stage1PersonaLabel').textContent = p.label;
+            const orb = document.getElementById('aiOrbWrapper');
+            orb.className = `ai-orb-container shrink-0 ${p.orbClass}`;
+
+            document.querySelectorAll('.persona-btn').forEach(btn => {
+                const active = btn.dataset.persona === state.persona;
+                btn.className = active
+                    ? 'persona-btn p-2.5 rounded-xl border-2 border-sage bg-sage-soft dark:bg-teal-950/60 text-sage-dark dark:text-teal-200 text-xs font-bold transition cursor-pointer'
+                    : 'persona-btn p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-ivory dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold transition cursor-pointer';
+            });
+        }
+
+        function launchConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#0F766E', '#D97706', '#5EEAD4', '#FCD34D', '#38BDF8'];
+            const particles = Array.from({ length: 65 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -10 - Math.random() * 100,
+                r: 4 + Math.random() * 5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vx: (Math.random() - 0.5) * 3,
+                vy: 2.5 + Math.random() * 3.5,
+                rot: Math.random() * 360
+            }));
+
+            let frames = 0;
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += 4;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rot * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.4);
+                    ctx.restore();
+                });
+                frames++;
+                if (frames < 120) requestAnimationFrame(draw);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+            requestAnimationFrame(draw);
+        }
+
+        function switchStage(stageId) {
+            ['stage1', 'stage2', 'stage3'].forEach(id => {
+                document.getElementById(id).classList.add('hidden-stage');
+            });
+            document.getElementById(stageId).classList.remove('hidden-stage');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            box.textContent = msg;
+            box.classList.remove('opacity-0');
+            box.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100');
+                box.classList.add('opacity-0');
+            }, 3200);
+        }
+
+        function copyParkedThoughts() {
+            const text = state.parkedThoughts.map(t => `- ${t}`).join('\n');
+            if (!text) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast('تم نسخ الأفكار المركونة ✓')).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); showToast('تم نسخ الأفكار المركونة ✓'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        // ==========================================
+        // 11. EVENT LISTENERS & INIT
+        // ==========================================
+        function openSettingsModal() {
+            const modal = document.getElementById('settingsModal');
+            document.getElementById('apiKeyInput').value = state.apiKey;
+            document.getElementById('proxyUrlInput').value = state.proxyUrl;
+            document.getElementById('dailyGoalRange').value = String(state.dailyGoal);
+            document.getElementById('dailyGoalValue').textContent = `${state.dailyGoal} جلسات`;
+            document.getElementById('clearConfirmBox').classList.add('hidden');
+            document.getElementById('testAiResult').classList.add('hidden');
+            applyPersonaVisuals();
+            updateLiveAiStatusUI();
+            modal.classList.remove('hidden');
+        }
+
+        function bindEvents() {
+            document.getElementById('voiceToggleBtn').addEventListener('click', () => {
+                state.voiceEnabled = !state.voiceEnabled;
+                if (!state.voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+                updateVoiceUI();
+                savePrefs();
+                showToast(state.voiceEnabled ? 'تم تفعيل الصوت 🔊' : 'تم إيقاف الصوت 🔇');
+            });
+
+            document.getElementById('themeToggleBtn').addEventListener('click', () => {
+                state.darkMode = !state.darkMode;
+                applyTheme();
+                savePrefs();
+            });
+
+            const modal = document.getElementById('settingsModal');
+            document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
+            document.getElementById('liveAiStatusBtn').addEventListener('click', openSettingsModal);
+            document.getElementById('closeSettingsBtn').addEventListener('click', () => modal.classList.add('hidden'));
+            modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+            document.getElementById('testAiBtn').addEventListener('click', async () => {
+                const tempKey = document.getElementById('apiKeyInput').value.trim();
+                const tempProxy = document.getElementById('proxyUrlInput').value.trim();
+                const resEl = document.getElementById('testAiResult');
+                resEl.classList.remove('hidden');
+
+                if (!tempKey && !tempProxy) {
+                    resEl.className = 'text-xs font-bold text-center text-amberWarm';
+                    resEl.textContent = 'أدخل مفتاح Gemini API أو رابط خادم وسيط أولاً للاختبار.';
+                    return;
+                }
+
+                state.apiKey = tempKey;
+                state.proxyUrl = tempProxy;
+                resEl.className = 'text-xs font-bold text-center text-slate-500';
+                resEl.textContent = 'جارٍ اختبار الاتصال بالذكاء الحي... ⏳';
+
+                const reply = await callLiveGemini({
+                    prompt: 'قل مرحباً بجملة قصيرة جداً بالعربية.',
+                    systemInstruction: 'أجب بجملة ترحيب عربية قصيرة جداً.'
+                });
+
+                if (reply) {
+                    savePrefs();
+                    updateLiveAiStatusUI();
+                    resEl.className = 'text-xs font-bold text-center text-emerald-600 dark:text-emerald-400';
+                    resEl.textContent = `✓ متصل بنجاح! رد الرفيق: «${reply}»`;
+                } else {
+                    resEl.className = 'text-xs font-bold text-center text-red-600 dark:text-red-400';
+                    resEl.textContent = '✕ تعذر الاتصال. تأكد من صحة المفتاح أو رابط الخادم.';
+                }
+            });
+
+            document.querySelectorAll('.persona-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.persona = btn.dataset.persona;
+                    applyPersonaVisuals();
+                });
+            });
+
+            document.getElementById('dailyGoalRange').addEventListener('input', (e) => {
+                document.getElementById('dailyGoalValue').textContent = `${e.target.value} جلسات`;
+            });
+
+            document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+                state.apiKey = document.getElementById('apiKeyInput').value.trim();
+                state.proxyUrl = document.getElementById('proxyUrlInput').value.trim();
+                state.dailyGoal = Number(document.getElementById('dailyGoalRange').value) || 3;
+                savePrefs();
+                renderSessionsLog();
+                applyPersonaVisuals();
+                updateLiveAiStatusUI();
+                modal.classList.add('hidden');
+                showToast('تم حفظ الإعدادات بنجاح ✨');
+            });
+
+            document.getElementById('clearHistoryAskBtn').addEventListener('click', () => {
+                document.getElementById('clearConfirmBox').classList.remove('hidden');
+            });
+            document.getElementById('confirmClearNoBtn').addEventListener('click', () => {
+                document.getElementById('clearConfirmBox').classList.add('hidden');
+            });
+            document.getElementById('confirmClearYesBtn').addEventListener('click', () => {
+                safeSetItem(STORAGE_KEY, []);
+                renderSessionsLog();
+                document.getElementById('clearConfirmBox').classList.add('hidden');
+                showToast('تم مسح سجل الجلسات');
+            });
+
+            // Stage 1 controls
+            document.querySelectorAll('.energy-pill').forEach(btn => {
+                btn.addEventListener('click', () => selectEnergy(btn.dataset.energy));
+            });
+
+            document.querySelectorAll('.template-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.getElementById('taskInput').value = btn.dataset.template;
+                    handleAIBreakdown();
+                });
+            });
+
+            document.getElementById('micBtn').addEventListener('click', () => {
+                startSpeechRecognition((transcript) => {
+                    document.getElementById('taskInput').value = transcript;
+                    showToast('تم تسجيل المهمة بنجاح ✨');
+                }, document.getElementById('micIcon'));
+            });
+
+            document.getElementById('breakdownBtn').addEventListener('click', handleAIBreakdown);
+            document.getElementById('addManualStepBtn').addEventListener('click', () => {
+                state.steps.push({ text: 'خطوة صغيرة جديدة...', done: false });
+                renderStage1Steps();
+            });
+
+            document.querySelectorAll('.duration-pill').forEach(btn => {
+                btn.addEventListener('click', () => selectDuration(Number(btn.dataset.mins)));
+            });
+
+            document.getElementById('startSessionBtn').addEventListener('click', startSession);
+
+            // Stage 2 controls
+            document.getElementById('zenModeBtn').addEventListener('click', () => {
+                state.zenMode = !state.zenMode;
+                document.body.classList.toggle('zen-mode', state.zenMode);
+                document.getElementById('zenModeBtn').textContent = state.zenMode ? '👁️ إظهار الكل' : '🫧 وضع هادئ';
+            });
+
+            document.getElementById('toggleChatHistoryBtn').addEventListener('click', () => {
+                document.getElementById('liveChatFeed').classList.toggle('hidden');
+                renderLiveChatFeed();
+            });
+
+            document.querySelectorAll('.quick-chat-btn').forEach(btn => {
+                btn.addEventListener('click', () => sendLiveChatMessage(btn.dataset.quick));
+            });
+
+            document.getElementById('liveChatSendBtn').addEventListener('click', () => sendLiveChatMessage());
+            document.getElementById('liveChatInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    sendLiveChatMessage();
+                }
+            });
+            document.getElementById('liveChatMicBtn').addEventListener('click', () => {
+                startSpeechRecognition((transcript) => {
+                    sendLiveChatMessage(transcript);
+                }, document.getElementById('liveChatMicIcon'));
+            });
+
+            document.getElementById('dismissCheckinBtn').addEventListener('click', () => {
+                document.getElementById('gentleCheckinCard').classList.add('hidden');
+            });
+
+            document.getElementById('checkinOnTrackBtn').addEventListener('click', () => {
+                document.getElementById('gentleCheckinCard').classList.add('hidden');
+                playChime();
+                const msg = 'ممتاز! استمر بهذا الإيقاع الهادئ، أنت تقوم بعمل رائع.';
+                document.getElementById('aiLiveMessage').textContent = msg;
+                speakArabic(msg);
+            });
+
+            document.getElementById('checkinDistractedBtn').addEventListener('click', openDistractionRescue);
+            document.getElementById('distractedBtn').addEventListener('click', openDistractionRescue);
+
+            document.getElementById('closeRescueBtn').addEventListener('click', () => {
+                document.getElementById('rescueCard').classList.add('hidden');
+                clearInterval(state.breathInterval);
+                playChime();
+            });
+            document.getElementById('startBreathBtn').addEventListener('click', startBreathingReset);
+            document.getElementById('shrinkStepBtn').addEventListener('click', shrinkCurrentStep);
+
+            document.getElementById('completeSpotlightStepBtn').addEventListener('click', () => {
+                const idx = state.steps.findIndex(s => !s.done);
+                if (idx !== -1) {
+                    state.steps[idx].done = true;
+                    playChime();
+                    renderActiveSteps();
+                    showToast('أحسنت! خطوة أخرى أُنجزت ✨');
+                }
+            });
+
+            document.getElementById('pauseResumeBtn').addEventListener('click', togglePauseTimer);
+            document.getElementById('addFiveMinsBtn').addEventListener('click', addFiveMinutes);
+            document.getElementById('finishEarlyBtn').addEventListener('click', finishSession);
+
+            document.querySelectorAll('.sound-btn').forEach(btn => {
+                btn.addEventListener('click', () => setAmbientSound(btn.dataset.sound));
+            });
+
+            document.getElementById('volumeSlider').addEventListener('input', (e) => {
+                updateAmbientVolume(e.target.value);
+            });
+
+            document.getElementById('addParkingBtn').addEventListener('click', addParkedThought);
+            document.getElementById('parkingInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addParkedThought();
+                }
+            });
+
+            // Stage 3 controls
+            document.querySelectorAll('.wrapup-status-btn').forEach(btn => {
+                btn.addEventListener('click', () => selectWrapupStatus(btn.dataset.status));
+            });
+            document.getElementById('copyParkingBtn').addEventListener('click', copyParkedThoughts);
+            document.getElementById('startBreakBtn').addEventListener('click', startFiveMinBreak);
+            document.getElementById('stopBreakBtn').addEventListener('click', () => {
+                clearInterval(state.breakInterval);
+                document.getElementById('breakTimerBox').classList.add('hidden');
+            });
+            document.getElementById('newSessionBtn').addEventListener('click', resetToStage1);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadPrefs();
+            applyTheme();
+            updateVoiceUI();
+            applyPersonaVisuals();
+            updateLiveAiStatusUI();
+            bindEvents();
+            renderSessionsLog();
+            renderStage1Steps();
+        });
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
